@@ -117,8 +117,8 @@ window.addEventListener('pageshow', function () {
     }
     deck.classList.toggle('playing', playing);
     var gal=get('photoGallery'); if(gal){ gal.classList.toggle('open', playing); gal.setAttribute('aria-hidden', String(!playing)); if(playing) buildPhotos(); }
-    play.textContent = playing ? 'Ⅱ' : '▶';
-    play.setAttribute('aria-label', playing ? '暫停' : '播放');
+    play.textContent = '▶';
+    play.setAttribute('aria-label', '播放');
     play.setAttribute('aria-pressed', String(playing));
     showTime();
   }
@@ -167,7 +167,7 @@ window.addEventListener('pageshow', function () {
   get('btnNext').addEventListener('click', function () { step(1); });
   play.addEventListener('click', function () {
     if (current < 0) select(0);
-    setPlaying(!playing);
+    setPlaying(true);
   });
   get('btnEject').addEventListener('click', function () {
     setPlaying(false);
