@@ -396,3 +396,24 @@ body { touch-action: manipulation; }
 .deck-led{position:absolute;right:22px;top:20px;width:9px;height:9px;border-radius:50%;background:#3a3d42;transition:background .3s,box-shadow .3s}
 .deck-big.loaded .deck-led{background:var(--red);box-shadow:0 0 12px var(--red)}
 @media (max-width:640px){.deck-info{margin-left:0;margin-top:170px}.deck-disc{left:calc(50% - 75px);top:24px;transform:translateY(-230px)}.deck-big.loaded .deck-disc{transform:translateY(0)}}
+
+/* 光碟機精修：參考真實桌上型 CD 播放機 */
+.cd-disc{background:
+  radial-gradient(circle at 50% 50%,transparent 0 13%,rgba(255,255,255,.14) 13.5%,transparent 15%),
+  repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+  conic-gradient(from 215deg,#4a4e55,#151619 16%,#6b7078 30%,#1a1b1e 46%,#555a62 60%,#101113 76%,#454a51 90%,#2a2c30);
+  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 16px rgba(255,255,255,.025),inset 0 0 0 32px rgba(218,37,30,.15),inset 0 -18px 28px rgba(0,0,0,.35)}
+.cd-hole{background:radial-gradient(circle,#26282c 0 42%,#111214 43% 68%,#3c4046 69% 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.cd-label{top:20px;color:rgba(243,240,232,.85);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.deck-big{background:linear-gradient(180deg,#232428 0,#191a1d 6%,#141518 55%,#0f1012 100%);
+  border:1px solid #33363c;border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -14px 28px rgba(0,0,0,.45),0 22px 48px rgba(0,0,0,.45)}
+.deck-big::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.deck-big::after{content:"COMPACT DISC DIGITAL AUDIO";position:absolute;right:22px;bottom:16px;font-family:Consolas,monospace;font-size:9px;letter-spacing:.34em;color:rgba(243,240,232,.32)}
+.deck-big .cd-slot{width:16px;height:150px;background:linear-gradient(90deg,#050607,#0b0c0d 70%,#1d1e21);border-right:1px solid #3a3d42;box-shadow:inset -3px 0 6px rgba(0,0,0,.9),1px 0 0 rgba(255,255,255,.05)}
+.deck-led{width:10px;height:10px;border:1px solid rgba(255,255,255,.18)}
+.deck-info .cd-meta-label{color:#ff5a52;text-shadow:0 0 8px rgba(218,37,30,.55)}
+.cd-deck{background:linear-gradient(180deg,#212226,#141518 60%,#101113);border-color:#33363c;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 36px rgba(0,0,0,.4)}
+.cd-deck .cd-slot{height:78px;background:linear-gradient(90deg,#050607,#0b0c0d 70%,#1d1e21);box-shadow:inset -3px 0 6px rgba(0,0,0,.9)}
+.cd-play{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.4)}
+.disc-shelf{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));border-color:#2e3036;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
