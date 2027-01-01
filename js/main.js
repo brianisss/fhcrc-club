@@ -1,3 +1,80 @@
 'use strict';
-/* 內容區：目前僅保留錨點導航的原生行為（CSS scroll-behavior），
-   此檔預留給之後的互動功能（例如作品篩選、活動列表載入）。 */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 閱讀進度條 + 回到頂部
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.appendChild(bar);
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.textContent = '↑';
+  toTop.setAttribute('aria-label', '回到頂部');
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  document.body.appendChild(toTop);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+      toTop.classList.toggle('show', window.scrollY > window.innerHeight);
+      // 封面視差：捲離封面時內容緩慢上移淡出
+      var cover = document.getElementById('cover');
+      if (cover && !reduce) {
+        var p = Math.min(1, window.scrollY / window.innerHeight);
+        cover.style.setProperty('--cover-parallax', p.toFixed(3));
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 導航高亮：捲到哪區亮哪個
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var navIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.values(links).forEach(function (a) { a.classList.remove('active'); });
+        if (links[e.target.id]) links[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main .section').forEach(function (s) { navIO.observe(s); });
+
+  // 區塊進場動畫 + 數字計數
+  var revealIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function (el) {
+        if (el.dataset.done) return;
+        el.dataset.done = '1';
+        var target = parseInt(el.dataset.count, 10);
+        if (reduce) { el.textContent = target; return; }
+        var start = performance.now();
+        (function tick(now) {
+          var p = Math.min(1, (now - start) / 800);
+          el.textContent = Math.round(target * p);
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+      });
+      revealIO.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.section-head, .card, .row-item, .member-card, .about-text, .data-rows, .faq details')
+    .forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+      revealIO.observe(el);
+    });
+})();

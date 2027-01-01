@@ -311,3 +311,12 @@ body { touch-action: manipulation; }
   .site-footer { padding-bottom: max(56px, env(safe-area-inset-bottom)); }
 }
 
+
+/* 滑動功能：進度條 / 導航高亮 / 進場動畫 / 回到頂部 */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;pointer-events:none}
+.nav-links a.active{color:var(--red);border-bottom:2px solid var(--red)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;border:1px solid var(--line,#333);background:rgba(17,18,20,.88);color:#f2efe9;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}

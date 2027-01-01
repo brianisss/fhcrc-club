@@ -24,6 +24,10 @@
 .cover-stage {
   position: absolute;
   inset: 0;
+  /* 滑動視差：捲離封面時緩慢上移、微縮、淡出（--cover-parallax 由 main.js 設定 0~1） */
+  transform: translateY(calc(var(--cover-parallax, 0) * -8vh)) scale(calc(1 - var(--cover-parallax, 0) * 0.04));
+  opacity: calc(1 - var(--cover-parallax, 0) * 0.55);
+  will-change: transform, opacity;
 }
 .cover-stage svg {
   width: 100%;
