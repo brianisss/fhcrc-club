@@ -468,3 +468,8 @@ body { touch-action: manipulation; }
 /* 光碟上移對齊托盤內緣 */
 .deck-disc{top:98px}
 @media (max-width:640px){.deck-disc{top:72px}}
+
+/* 只插入不飛起：退片往下沉入機身消失 */
+.deck-disc{transform:translateY(-320px);opacity:0;transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .3s ease}
+.deck-big.loaded .deck-disc{transform:translateY(0);opacity:1}
+.deck-big:not(.loaded) .deck-disc{transform:translateY(26px) scale(.94);opacity:0}

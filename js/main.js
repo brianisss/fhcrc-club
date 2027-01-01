@@ -120,7 +120,7 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
   function align() {
     if (!disc || !tray) return;
     var d = deck.getBoundingClientRect(), t = tray.getBoundingClientRect();
-    var size = Math.min(t.height - 16, t.width - 16);
+    var size = t.height - 2;
     disc.style.width = size + 'px'; disc.style.height = size + 'px';
     disc.style.left = (t.left - d.left + (t.width - size) / 2) + 'px';
     disc.style.top = (t.top - d.top + (t.height - size) / 2) + 'px';
