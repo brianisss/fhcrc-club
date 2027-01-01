@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#111214" />
   <title>FHCRC｜國立鳳新高中電腦研究社</title>
   <meta name="description" content="國立鳳新高中電腦研究社 FHCRC 社團介紹：關於社團、社課與活動、作品展示與加入方式。" />
-  <link rel="preload" href="js/cover.js?v=12" as="script" />
-  <!-- 封面關鍵樣式 inline（同步自 css/cover.css），冷啟動不等外部 CSS -->
+  <link rel="preload" href="js/cover.js?v=13" as="script" />
+  <!-- 封面關鍵樣式直接內嵌，避免等待外部 CSS。 -->
   <style>
 /* 封面：全屏 SVG 動畫。背景色隨 Act 切換，讓 meet letterbox 與畫面同色。 */
 .cover {
@@ -82,44 +82,15 @@
   color: #111214;
 }
 
-.cover-scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: rgba(243, 240, 232, 0.78);
-  font-family: "Consolas", "JetBrains Mono", "Courier New", monospace;
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-  white-space: nowrap;
-}
-.cover.finished .cover-scroll-hint { opacity: 1; }
-.cover-scroll-arrow {
-  color: #dfc084;
-  animation: cover-arrow 1.8s ease-in-out infinite;
-}
-@keyframes cover-arrow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .cover-scroll-arrow { animation: none; }
   .cover { transition: none; }
 }
 @media (max-width: 560px) {
-  .cover-scroll-hint { left: 16px; transform: none; letter-spacing: 0.18em; }
   .cover-btn { padding: 12px 16px; font-size: 13px; min-height: 44px; }
 }
   </style>
   <noscript><style>.cover-warmup { display: none; } .cover-btn { text-decoration: none; } #act1 { display: none; } #act2 { display: inline !important; } #a2-wordmark-g, #a2-big-fhcrc, #a2-glyph, #a2-subtitle { opacity: 1; }</style></noscript>
-  <link rel="stylesheet" href="css/main.css?v=29" />
+  <link rel="stylesheet" href="css/main.css?v=30" />
 </head>
 <body>
   <!-- ===== 封面：使用者 2026-12-31 新版 SVG 動畫（原樣保留，僅移除播放器外觀） ===== -->
@@ -462,7 +433,7 @@
             <h3>社課</h3>
             <p>待填</p>
             <a class="cd-player" href="lessons.html" aria-label="進入歷屆社課">
-              <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSONS</span></span>
+              <span class="cd-entry-window" aria-hidden="true"><span class="cd-disc"><span class="cd-hole"></span><span class="cd-label mono">LESSONS</span></span></span>
               <span class="cd-deck">
                 <span class="cd-slot" aria-hidden="true"></span>
                 <span class="cd-meta"><span class="cd-meta-label mono">LESSONS ARCHIVE</span><span class="cd-meta-title">歷屆社課</span></span>
@@ -477,7 +448,7 @@
             <h3>專題實作</h3>
             <p>待填</p>
             <a class="cd-player" href="slides.html" aria-label="進入歷史簡報">
-              <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDES</span></span>
+              <span class="cd-entry-window" aria-hidden="true"><span class="cd-disc"><span class="cd-hole"></span><span class="cd-label mono">SLIDES</span></span></span>
               <span class="cd-deck">
                 <span class="cd-slot" aria-hidden="true"></span>
                 <span class="cd-meta"><span class="cd-meta-label mono">SLIDES ARCHIVE</span><span class="cd-meta-title">歷史簡報</span></span>
@@ -599,7 +570,7 @@
     <p class="footer-meta mono">FENG HSIN COMPUTER RESEARCH CLUB</p>
   </footer>
 
-  <script src="js/cover.js?v=12"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/cover.js?v=13"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

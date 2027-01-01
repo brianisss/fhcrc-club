@@ -51,27 +51,15 @@
   }, { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main .section').forEach(function (s) { navIO.observe(s); });
 
-  // 區塊進場動畫 + 數字計數
+  // 區塊進場動畫
   var revealIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(function (el) {
-        if (el.dataset.done) return;
-        el.dataset.done = '1';
-        var target = parseInt(el.dataset.count, 10);
-        if (reduce) { el.textContent = target; return; }
-        var start = performance.now();
-        (function tick(now) {
-          var p = Math.min(1, (now - start) / 800);
-          el.textContent = Math.round(target * p);
-          if (p < 1) requestAnimationFrame(tick);
-        })(start);
-      });
       revealIO.unobserve(e.target);
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.section-head, .card, .row-item, .member-card, .about-text, .data-rows, .faq details')
+  document.querySelectorAll('.section-head, .card, .member-card, .about-text, .data-rows, .faq details')
     .forEach(function (el, i) {
       el.classList.add('reveal');
       el.style.transitionDelay = (i % 4) * 60 + 'ms';

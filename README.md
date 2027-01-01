@@ -6,10 +6,10 @@
 ## 檔案結構
 
 - `index.html` — 封面 SVG（2026-12-31 新版原樣保留，僅移除播放器外觀）+ 全部內容段落
-- `css/cover.css` — 封面全屏、按鈕、往下捲提示（關鍵樣式已 inline 進 index.html head，改這裡要同步）
+- 封面樣式直接放在 `index.html` 的 `style`。
 - `css/main.css` — 導航與內容段落版面
-- `js/cover.js` — 封面動畫邏輯（原 render 函數 + 播放一次/略過/重播/進入）
-- `js/main.js` — 預留給之後的內容互動
+- `js/cover.js` — 封面動畫邏輯（播放一次與進入網站）
+- `js/main.js` — 捲動、首頁光碟入口及光碟機互動
 
 ## 待填欄位（都在 index.html，搜尋「待填」即可找到）
 

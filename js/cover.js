@@ -33,10 +33,7 @@
     const a1Texts = $('a1-texts'), a1Guil = $('a1-guilloche'), a1Sheen = $('a1-sheen');
     const a1Glow = document.querySelector('#act1 ellipse[fill="#ff9f4a"]');
     const a1Ticks = $('a1-inner-ticks');
-    const a1Emblem = document.querySelector('#act1 > g');
     const a1BgStops = document.querySelectorAll('#bg-lacquer stop');
-    a1Emblem.style.transformBox = 'fill-box'; a1Emblem.style.transformOrigin = 'center';
-    [a1Mark, a1Texts].forEach(el => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center'; });
 
     const a2Rules = $('a2-rules');
     const a2Term = $('a2-term'), a2Cmd = $('a2-cmd'), a2BlockCursor = $('a2-block-cursor');
@@ -99,9 +96,7 @@ const ACT1_DUR = 4200;
       a1Sheen.style.opacity = (sw.op * 0.85).toFixed(3);
       a1Sheen.style.transform = `translate3d(${sw.x.toFixed(1)}px, 0, 0)`;
 
-      if (t < 1700) return '鳳新校徽｜內蘊金紋啟封';
-      if (t < 3400) return '鳳新校徽｜鎏金掃光';
-      return '國立鳳新高級中學｜標準校徽定格';
+
     }
 
     function renderAct2(t) {
@@ -151,9 +146,7 @@ const ACT1_DUR = 4200;
       a2Subtitle.setAttribute('transform', `translate(0, ${lerp(16, 0, pSub).toFixed(1)})`);
       a2Subtitle.setAttribute('letter-spacing', lerp(6, 1, pSub).toFixed(2));
 
-      if (t < 1750) return 'FHCRC｜終端機指令啟動';
-      if (t < 2700) return 'FHCRC｜社團字標與 // 符號展開';
-      return '國立鳳新高中電腦研究社｜FHCRC';
+
     }
 
 
@@ -169,7 +162,6 @@ let lastRenderTs = 0;
 const isCoarseSmall = window.matchMedia('(max-width: 820px)').matches;
 let rafId = null;
 let currentAct = 0;
-let warmupDone = false;
 let warmupCancelled = false;
 
 const portraitMq = window.matchMedia('(max-aspect-ratio: 1/1)');
@@ -231,20 +223,6 @@ function resetIris() {
   a1Iris.setAttribute('r', '0');
 }
 
-function replay() {
-  ensureTrace();
-  warmupCancelled = true;
-  coverEl.classList.remove('warming');
-  currentTime = 0;
-  resetIris();
-  finished = false;
-  playing = true;
-  lastTs = null;
-  coverEl.classList.remove('finished');
-  updateScene();
-  if (rafId === null) rafId = requestAnimationFrame(tick);
-}
-
 function scrollToContent() {
   document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
 }
@@ -302,7 +280,6 @@ async function warmupCover() {
     }
   } catch (e) { /* 暖機失敗不擋起播 */ }
   if (warmupCancelled || finished) return;
-  warmupDone = true;
   resetIris();
   currentTime = 0;
   updateScene();
