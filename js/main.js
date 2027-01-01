@@ -116,12 +116,24 @@ window.addEventListener('pageshow', function () {
       timer = setInterval(showTime, 200);
     }
     deck.classList.toggle('playing', playing);
+    var gal=get('photoGallery'); if(gal){ gal.classList.toggle('open', playing); gal.setAttribute('aria-hidden', String(!playing)); if(playing) buildPhotos(); }
     play.textContent = playing ? 'Ⅱ' : '▶';
     play.setAttribute('aria-label', playing ? '暫停' : '播放');
     play.setAttribute('aria-pressed', String(playing));
     showTime();
   }
 
+  var photosBuilt=false;
+  function buildPhotos(){
+    if(photosBuilt) return; photosBuilt=true;
+    var grid=get('photoGrid'); if(!grid) return;
+    ['IMG_2503.jpg','IMG_2507.jpg','IMG_2485.jpg','IMG_2493.jpg','IMG_2504.jpg','IMG_2499.jpg'].forEach(function(name){
+      var fig=document.createElement('figure'); fig.className='photo-item';
+      var img=document.createElement('img'); img.src='assets/photos/'+name; img.alt='社團活動照片 '+name; img.loading='lazy';
+      img.onerror=function(){ fig.remove(); };
+      fig.appendChild(img); grid.appendChild(fig);
+    });
+  }
   function select(index) {
     setPlaying(false);
     elapsed = 0;
