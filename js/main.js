@@ -120,10 +120,10 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
   function align() {
     if (!disc || !tray) return;
     var d = deck.getBoundingClientRect(), t = tray.getBoundingClientRect();
-    var size = t.height - 2;
+    var size = Math.min(t.width - 24, 340);
     disc.style.width = size + 'px'; disc.style.height = size + 'px';
     disc.style.left = (t.left - d.left + (t.width - size) / 2) + 'px';
-    disc.style.top = (t.top - d.top + (t.height - size) / 2) + 'px';
+    disc.style.top = (t.top - d.top + t.height / 2 - size / 2) + 'px';
   }
   window.addEventListener('resize', align);
   align(); setTimeout(align, 300);

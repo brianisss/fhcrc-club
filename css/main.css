@@ -477,3 +477,10 @@ body { touch-action: manipulation; }
 /* 插入動畫：每次進片從上方落入，退片沉入消失不飛起 */
 @keyframes disc-insert{from{transform:translateY(-320px);opacity:0}30%{opacity:1}to{transform:translateY(0);opacity:1}}
 .deck-big.loaded .deck-disc{animation:disc-insert .8s cubic-bezier(.6,0,.2,1),cd-spin 2.4s linear infinite .8s}
+
+/* 光碟插入縫：一半覆蓋一半露出，寬度符合縫長 */
+.deck-big.loaded .deck-disc{clip-path:inset(0 0 50% 0)}
+.deck-big:not(.loaded) .deck-disc{clip-path:inset(0 0 100% 0)}
+@keyframes disc-insert{from{transform:translateY(-70%);opacity:0;clip-path:inset(0 0 0 0)}40%{opacity:1}to{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
+.machine-tray{height:150px}
+.tray-slot{left:12px;right:12px;height:14px}
