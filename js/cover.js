@@ -173,12 +173,20 @@ let currentAct = 0;
 let warmupDone = false;
 let warmupCancelled = false;
 
+const portraitMq = window.matchMedia('(max-aspect-ratio: 1/1)');
+function applyViewBox(act) {
+  // 直式手機：Act1 裁成中央方形讓校徽放大，Act2 字標寬幅維持全幅
+  sceneEl.setAttribute('viewBox', portraitMq.matches && act === 1 ? '300 20 680 680' : '0 0 1280 720');
+}
+portraitMq.addEventListener?.('change', () => applyViewBox(currentAct || 1));
+
 function updateScene() {
   currentTime = clamp(currentTime, 0, TOTAL_DUR);
   let wipeOp = 0, lineOp = 0;
   const act = currentTime < ACT1_DUR ? 1 : 2;
   if (act !== currentAct) {
     currentAct = act;
+    applyViewBox(act);
     act1.style.display = act === 1 ? '' : 'none';
     act2.style.display = act === 2 ? '' : 'none';
     coverEl.classList.toggle('act2', act === 2);
@@ -313,6 +321,7 @@ async function warmupCover() {
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   finish();
 } else {
+  applyViewBox(1);
   updateScene();
   warmupCover();
 }
