@@ -78,3 +78,13 @@
       revealIO.observe(el);
     });
 })();
+
+// 光碟入口：點擊後光碟滑入光碟機再進頁面
+document.querySelectorAll('.cd-player').forEach(function (el) {
+  el.addEventListener('click', function (e) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    el.classList.add('loading');
+    setTimeout(function () { window.location.href = el.href; }, 720);
+  });
+});

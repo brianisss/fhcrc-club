@@ -119,7 +119,7 @@
 }
   </style>
   <noscript><style>.cover-warmup { display: none; }</style></noscript>
-  <link rel="stylesheet" href="css/main.css?v=10" />
+  <link rel="stylesheet" href="css/main.css?v=11" />
 </head>
 <body>
   <!-- ===== 封面：使用者 2026-12-31 新版 SVG 動畫（原樣保留，僅移除播放器外觀） ===== -->
@@ -461,7 +461,14 @@
           <div>
             <h3>社課</h3>
             <p>待填</p>
-            <a class="archive-entry" href="lessons.html"><span class="archive-entry-label mono">LESSONS ARCHIVE</span><span class="archive-entry-title">歷屆社課</span><span class="archive-entry-arrow" aria-hidden="true">→</span></a>
+            <a class="cd-player" href="lessons.html" aria-label="進入歷屆社課">
+              <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSONS</span></span>
+              <span class="cd-deck">
+                <span class="cd-slot" aria-hidden="true"></span>
+                <span class="cd-meta"><span class="cd-meta-label mono">LESSONS ARCHIVE</span><span class="cd-meta-title">歷屆社課</span></span>
+                <span class="cd-play" aria-hidden="true">▶</span>
+              </span>
+            </a>
           </div>
         </div>
         <div class="row-item">
@@ -469,7 +476,14 @@
           <div>
             <h3>專題實作</h3>
             <p>待填</p>
-            <a class="archive-entry" href="slides.html"><span class="archive-entry-label mono">SLIDES ARCHIVE</span><span class="archive-entry-title">歷史簡報</span><span class="archive-entry-arrow" aria-hidden="true">→</span></a>
+            <a class="cd-player" href="slides.html" aria-label="進入歷史簡報">
+              <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDES</span></span>
+              <span class="cd-deck">
+                <span class="cd-slot" aria-hidden="true"></span>
+                <span class="cd-meta"><span class="cd-meta-label mono">SLIDES ARCHIVE</span><span class="cd-meta-title">歷史簡報</span></span>
+                <span class="cd-play" aria-hidden="true">▶</span>
+              </span>
+            </a>
           </div>
         </div>
         <div class="row-item">
@@ -586,6 +600,6 @@
   </footer>
 
   <script src="js/cover.js?v=11"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
