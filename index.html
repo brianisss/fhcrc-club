@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111214" />
   <title>FHCRC｜國立鳳新高中電腦研究社</title>
   <meta name="description" content="國立鳳新高中電腦研究社 FHCRC 社團介紹：關於社團、探索方向、社課與活動、作品展示與加入方式。" />
-  <link rel="preload" href="js/cover.js?v=10" as="script" />
+  <link rel="preload" href="js/cover.js?v=11" as="script" />
   <!-- 封面關鍵樣式 inline（同步自 css/cover.css），冷啟動不等外部 CSS -->
   <style>
 /* 封面：全屏 SVG 動畫。背景色隨 Act 切換，讓 meet letterbox 與畫面同色。 */
@@ -44,8 +44,9 @@
 
 .cover-actions {
   position: absolute;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(28px, env(safe-area-inset-bottom));
   z-index: 5;
   display: flex;
   gap: 8px;
@@ -406,9 +407,7 @@
               </svg>
     </div>
     <div class="cover-warmup" id="coverWarmup" aria-hidden="true"></div>
-    <p class="cover-scroll-hint" id="scrollHint" aria-hidden="true">往下捲<span class="cover-scroll-arrow">↓</span></p>
     <div class="cover-actions">
-      <button type="button" class="cover-btn" id="skipBtn">略過</button>
       <button type="button" class="cover-btn cover-btn-primary" id="enterBtn">進入網站 ↓</button>
     </div>
   </section>
@@ -621,7 +620,7 @@
     <p class="footer-meta mono">FENG HSIN COMPUTER RESEARCH CLUB</p>
   </footer>
 
-  <script src="js/cover.js?v=10"></script>
+  <script src="js/cover.js?v=11"></script>
   <script src="js/main.js?v=5"></script>
 </body>
 </html>

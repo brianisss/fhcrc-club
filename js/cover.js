@@ -159,7 +159,6 @@ const ACT1_DUR = 4200;
 
 const coverEl = document.getElementById('cover');
 const sceneEl = document.getElementById('scene');
-const skipBtn = document.getElementById('skipBtn');
 const enterBtn = document.getElementById('enterBtn');
 
 let currentTime = 0;
@@ -219,7 +218,6 @@ function finish() {
   finished = true;
   updateScene();
   coverEl.classList.add('finished');
-  skipBtn.style.display = 'none';
 }
 
 function resetIris() {
@@ -240,7 +238,6 @@ function replay() {
   playing = true;
   lastTs = null;
   coverEl.classList.remove('finished');
-  skipBtn.textContent = '略過';
   updateScene();
   if (rafId === null) rafId = requestAnimationFrame(tick);
 }
@@ -249,10 +246,6 @@ function scrollToContent() {
   document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
 }
 
-skipBtn.addEventListener('click', () => {
-  finish();
-  scrollToContent();
-});
 enterBtn.addEventListener('click', () => {
   if (!finished) finish();
   scrollToContent();
