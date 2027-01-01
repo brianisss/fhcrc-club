@@ -134,7 +134,7 @@ window.addEventListener('pageshow', function () {
     get('deckLabel').textContent = item.dataset.label;
     get('deckMeta').textContent = item.dataset.label;
     get('deckTitle').textContent = item.dataset.title;
-    get('deckDesc').textContent = item.dataset.desc;
+    get('deckDesc').textContent = item.dataset.desc; var dl=get('deckLink'); if(dl){ if(item.dataset.link){dl.href=item.dataset.link; dl.hidden=false;} else dl.hidden=true; }
     get('displayTrack').textContent = 'TRACK ' + item.dataset.label.slice(-2);
     // 重新選片時重播插入動畫，快速切換不會留下延遲更新。
     deck.classList.remove('loaded');
@@ -169,7 +169,7 @@ window.addEventListener('pageshow', function () {
     get('deckMeta').textContent = 'NO DISC';
     get('displayTrack').textContent = 'NO DISC';
     get('deckTitle').textContent = '尚未選片';
-    get('deckDesc').textContent = '請從光碟架選擇一張光碟。';
+    get('deckDesc').textContent = '請從光碟架選擇一張光碟。'; var dl2=get('deckLink'); if(dl2) dl2.hidden=true;
     showTime();
   });
   select(0);
