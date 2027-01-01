@@ -92,7 +92,6 @@ window.addEventListener('pageshow', function () {
   var items = Array.from(document.querySelectorAll('.disc-item'));
   if (!items.length) return;
   var get = function (id) { return document.getElementById(id); };
-  var play = get('btnPlay');
   var current = -1;
   var playing = false;
   var elapsed = 0;
@@ -117,9 +116,6 @@ window.addEventListener('pageshow', function () {
     }
     deck.classList.toggle('playing', playing);
     var gal=get('photoGallery'); if(gal){ gal.classList.toggle('open', playing); gal.setAttribute('aria-hidden', String(!playing)); if(playing) buildPhotos(); }
-    play.textContent = '▶';
-    play.setAttribute('aria-label', '播放');
-    play.setAttribute('aria-pressed', String(playing));
     showTime();
   }
 
@@ -152,6 +148,7 @@ window.addEventListener('pageshow', function () {
     deck.classList.remove('loaded');
     void deck.offsetWidth;
     deck.classList.add('loaded');
+    setPlaying(true);
     showTime();
   }
 
@@ -165,10 +162,6 @@ window.addEventListener('pageshow', function () {
   });
   get('btnPrev').addEventListener('click', function () { step(-1); });
   get('btnNext').addEventListener('click', function () { step(1); });
-  play.addEventListener('click', function () {
-    if (current < 0) select(0);
-    setPlaying(true);
-  });
   get('btnEject').addEventListener('click', function () {
     setPlaying(false);
     current = -1;
