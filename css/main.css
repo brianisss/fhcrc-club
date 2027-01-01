@@ -327,3 +327,18 @@ body { touch-action: manipulation; }
 .archive-list{list-style:none;margin:8px 0 4px;padding:0}
 .archive-list li{padding:10px 0;border-top:1px solid var(--line,#2a2c30);color:var(--muted,#9a978f)}
 .archive-list a{color:inherit}
+
+/* 歷屆社課 / 歷史簡報頁面：優雅版 */
+.archive-hero{padding:clamp(48px,10vh,96px) 0 8px}
+.archive-hero .section-label{letter-spacing:.32em}
+.archive-hero h2{font-size:clamp(40px,7vw,72px);line-height:1.08;margin:14px 0 18px;font-weight:800}
+.archive-hero .hero-rule{width:64px;height:3px;background:var(--red);margin:26px 0}
+.archive-hero p{color:var(--muted,#9a978f);max-width:560px;line-height:1.9}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:36px}
+.archive-card{border:1px solid var(--line,#2a2c30);padding:26px 24px 22px;position:relative;transition:border-color .25s,transform .25s;background:rgba(255,255,255,.015)}
+.archive-card:hover{border-color:var(--red);transform:translateY(-3px)}
+.archive-card .card-num{font-family:Consolas,"JetBrains Mono",monospace;color:var(--red);font-size:12px;letter-spacing:.2em}
+.archive-card h3{margin:14px 0 10px;font-size:20px}
+.archive-card p{color:var(--muted,#9a978f);line-height:1.8;font-size:14.5px}
+.archive-card .card-tags{margin-top:18px;font-size:11px;letter-spacing:.18em;color:var(--muted,#9a978f)}
+.archive-back{display:inline-block;margin-top:44px;font-family:Consolas,"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em}
