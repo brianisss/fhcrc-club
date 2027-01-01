@@ -487,3 +487,6 @@ body { touch-action: manipulation; }
 
 /* 半圓固定露出：機內光碟不旋轉，寬度=縫長 */
 .deck-big.loaded .deck-disc{animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards;clip-path:inset(0 0 50% 0)}
+
+/* 縫長與光碟同寬，托盤收窄避免半圓過大 */
+.machine-tray{max-width:400px}
