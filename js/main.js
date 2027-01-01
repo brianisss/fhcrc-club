@@ -123,7 +123,7 @@ window.addEventListener('pageshow', function () {
   function buildPhotos(){
     if(photosBuilt) return; photosBuilt=true;
     var grid=get('photoGrid'); if(!grid) return;
-    ['IMG_2503.jpg','IMG_2507.jpg','IMG_2485.jpg','IMG_2493.jpg','IMG_2504.jpg','IMG_2499.jpg'].forEach(function(name){
+    ["IMG_20261204_144137.jpg", "IMG_20261204_144149.jpg", "IMG_20261204_144209.jpg", "IMG_20261204_161429.jpg", "IMG_20261204_161432.jpg", "IMG_20261204_161444.jpg", "IMG_5354.jpg", "IMG_5355.jpg", "IMG_5356.jpg", "IMG_5357.jpg", "IMG_5358.jpg", "IMG_5359.jpg", "IMG_5360.jpg", "IMG_5361.jpg", "IMG_5444.jpg", "IMG_5445.jpg", "IMG_5446.jpg", "IMG_5447.jpg", "IMG_5448.jpg", "IMG_5449.jpg", "IMG_5730.jpg", "IMG_5731.jpg", "IMG_5732.jpg", "IMG_5733.jpg", "IMG_5734.jpg", "IMG_5735.jpg", "IMG_5736.jpg", "IMG_5737.jpg", "IMG_5738.jpg", "IMG_5739.jpg", "IMG_5740.jpg", "IMG_5741.jpg", "IMG_5742.jpg", "IMG_7114.jpg", "IMG_7115.jpg", "IMG_7117.jpg"].forEach(function(name){
       var fig=document.createElement('figure'); fig.className='photo-item';
       var img=document.createElement('img'); img.src='assets/photos/'+name; img.alt='社團活動照片 '+name; img.loading='lazy';
       img.onerror=function(){ fig.remove(); };
