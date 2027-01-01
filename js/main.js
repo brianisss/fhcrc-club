@@ -108,6 +108,12 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
     }, 850);
   }
   items.forEach(function (item) { item.addEventListener('click', function () { load(item); }); });
+  function step(dir){ var cur=0; items.forEach(function(i,idx){ if(i.classList.contains('selected')) cur=idx; }); load(items[(cur+dir+items.length)%items.length]); }
+  var bp=document.getElementById('btnPrev'), bn=document.getElementById('btnNext'), bj=document.getElementById('btnEject'), bpl=document.getElementById('btnPlay');
+  if(bp) bp.addEventListener('click',function(){step(-1);});
+  if(bn) bn.addEventListener('click',function(){step(1);});
+  if(bj) bj.addEventListener('click',function(){ deck.classList.remove('loaded'); items.forEach(function(i){i.classList.remove('selected');}); document.getElementById('deckMeta').textContent='NO DISC'; var dt=document.getElementById('displayTrack'); if(dt) dt.textContent='NO DISC'; });
+  if(bpl) bpl.addEventListener('click',function(){ if(!deck.classList.contains('loaded')&&items.length) load(items[0]); });
   if (items.length) load(items[0]);
 })();
 

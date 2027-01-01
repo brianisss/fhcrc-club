@@ -508,3 +508,5 @@ body { touch-action: manipulation; }
 
 /* 插入前整張可見，接近縫口才開始被覆蓋 */
 @keyframes disc-insert{0%{transform:translateY(-85%);opacity:1;clip-path:inset(0 0 0 0)}70%{transform:translateY(-18%);opacity:1;clip-path:inset(0 0 0 0)}100%{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
+button.m-btn{cursor:pointer;font:inherit}
+button.m-btn:active{transform:translateY(1px)}
