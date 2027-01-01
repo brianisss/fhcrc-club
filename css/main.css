@@ -501,3 +501,7 @@ body { touch-action: manipulation; }
   conic-gradient(from var(--disc-angle),#4a4e55,#151619 16%,#6b7078 30%,#1a1b1e 46%,#555a62 60%,#101113 76%,#454a51 90%,#2a2c30);
   animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards,disc-face-spin 2.4s linear infinite}
 .deck-big.loaded .deck-disc .cd-label{animation:cd-spin 2.4s linear infinite;transform-origin:50% 900%}
+
+/* 精簡字體：只留品牌與 LCD */
+.deck-big::after{content:none}
+.machine-top{justify-content:flex-start}
