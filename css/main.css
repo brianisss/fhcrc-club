@@ -342,3 +342,12 @@ body { touch-action: manipulation; }
 .archive-card p{color:var(--muted,#9a978f);line-height:1.8;font-size:14.5px}
 .archive-card .card-tags{margin-top:18px;font-size:11px;letter-spacing:.18em;color:var(--muted,#9a978f)}
 .archive-back{display:inline-block;margin-top:44px;font-family:Consolas,"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em}
+
+/* 歷屆社課 / 歷史簡報入口：優雅連結列 */
+.archive-entry{display:flex;align-items:center;gap:18px;margin-top:18px;padding:18px 4px;border-top:1px solid var(--line,#2a2c30);border-bottom:1px solid var(--line,#2a2c30);text-decoration:none;color:inherit;transition:padding-left .3s ease,border-color .3s ease}
+.archive-entry:hover{padding-left:14px;border-color:var(--red)}
+.archive-entry-label{font-size:10.5px;letter-spacing:.28em;color:var(--muted,#9a978f)}
+.archive-entry-title{font-size:17px;font-weight:700;letter-spacing:.06em}
+.archive-entry-arrow{margin-left:auto;color:var(--red);font-size:18px;transition:transform .3s ease}
+.archive-entry:hover .archive-entry-arrow{transform:translateX(6px)}
+@media (max-width:560px){.archive-entry-label{display:none}}
