@@ -110,3 +110,21 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
   items.forEach(function (item) { item.addEventListener('click', function () { load(item); }); });
   if (items.length) load(items[0]);
 })();
+
+// 光碟精確對齊托盤：量測托盤位置後定位，視窗縮放自動重算
+(function () {
+  var deck = document.getElementById('deck');
+  if (!deck) return;
+  var disc = deck.querySelector('.deck-disc');
+  var tray = deck.querySelector('.machine-tray');
+  function align() {
+    if (!disc || !tray) return;
+    var d = deck.getBoundingClientRect(), t = tray.getBoundingClientRect();
+    var size = Math.min(t.height - 16, t.width - 16);
+    disc.style.width = size + 'px'; disc.style.height = size + 'px';
+    disc.style.left = (t.left - d.left + (t.width - size) / 2) + 'px';
+    disc.style.top = (t.top - d.top + (t.height - size) / 2) + 'px';
+  }
+  window.addEventListener('resize', align);
+  align(); setTimeout(align, 300);
+})();
