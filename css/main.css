@@ -596,3 +596,7 @@ body { touch-action: manipulation; }
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:18px 0 6px}
 .photo-item{margin:0;overflow:hidden;border:1px solid #2a2c30}
 .photo-item img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+
+/* 暫停停在原角度不歸位 */
+.deck-big.loaded .disc-face{animation:cd-spin 2.4s linear infinite;animation-play-state:paused}
+.deck-big.playing .disc-face{animation-play-state:running}
