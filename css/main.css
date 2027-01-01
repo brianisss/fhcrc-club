@@ -1,0 +1,291 @@
+/* FHCRC 社團介紹：霧面黑 + 米白 + 鳳新紅 + 金色點綴，編輯排版 */
+:root {
+  --bg: #111214;
+  --panel: #17181b;
+  --ink: #f3f0e8;
+  --muted: #a8a49b;
+  --line: rgba(243, 240, 232, 0.16);
+  --red: #da251e;
+  --gold: #dfc084;
+  --mono: "Consolas", "JetBrains Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.mono { font-family: var(--mono); }
+.todo { color: var(--muted); }
+.todo::before {
+  content: "［";
+  color: var(--gold);
+}
+.todo::after {
+  content: "］";
+  color: var(--gold);
+}
+h3.todo::before, h3.todo::after { content: none; }
+
+/* 導航 */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 5vw, 64px);
+  background: rgba(17, 18, 20, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+.nav-bar {
+  display: inline-block;
+  width: 8px;
+  height: 26px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.nav-brand-text {
+  font-family: "Arial Black", "Bahnschrift", "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+.nav-brand-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.nav-links { display: flex; gap: clamp(12px, 3vw, 32px); }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--red);
+  outline: none;
+}
+
+/* 段落 */
+.section {
+  /* 冷啟動：首幀不排版/繪製下方內容，捲到附近才渲染 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 96px) clamp(16px, 5vw, 40px);
+  scroll-margin-top: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head { margin-bottom: 40px; }
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.section-num { color: var(--red); font-weight: 700; }
+.section h2 {
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+.section-note { color: var(--muted); margin-top: 10px; font-size: 14.5px; }
+.lead { font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+.about-text p + p { margin-top: 14px; color: #d8d4cb; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.data-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.data-rows > div:last-child { border-bottom: 1px solid var(--line); }
+.data-rows dt {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.data-rows dd { text-align: right; font-size: 15px; }
+
+/* 卡片 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--bg); padding: clamp(22px, 3.5vw, 34px); }
+.card-num {
+  font-family: var(--mono);
+  color: var(--red);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  margin-bottom: 18px;
+}
+.card h3 { font-size: 20px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 10px; }
+.card p { color: #d8d4cb; font-size: 15px; }
+.card .card-tags {
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+.work-mark {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 26px;
+  line-height: 1;
+}
+.work-mark::first-letter { color: var(--red); }
+
+/* 活動列 */
+.row-list { border-top: 1px solid var(--line); }
+.row-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.row-num { color: var(--gold); font-size: 14px; letter-spacing: 0.2em; }
+.row-item h3 { font-size: 18px; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 4px; }
+.row-item p { color: #d8d4cb; font-size: 15px; }
+.row-meta { font-size: 13.5px; white-space: nowrap; }
+
+/* 加入 / FAQ */
+.steps { list-style: none; margin-bottom: 32px; }
+.steps li {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps span {
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--red);
+  white-space: nowrap;
+}
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer;
+  padding: 16px 4px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); font-family: var(--mono); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 4px 18px; color: #d8d4cb; font-size: 15px; }
+
+/* 頁尾 */
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px clamp(16px, 5vw, 40px) 72px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Arial Black", "Bahnschrift", "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.footer-brand .nav-bar { height: 30px; }
+.footer-meta { color: var(--muted); font-size: 12.5px; letter-spacing: 0.14em; margin-top: 6px; }
+
+@media (max-width: 820px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .card-grid-3 { grid-template-columns: 1fr; }
+  .nav-brand-sub { display: none; }
+}
+@media (max-width: 560px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .row-item { grid-template-columns: 36px 1fr; }
+  .row-meta { grid-column: 2; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; letter-spacing: 0.06em; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
+}
+
+/* 社團幹部（自 SCAICT 版搬入，樣式適配原版） */
+.data-link { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--line); }
+.data-link:hover, .data-link:focus-visible { color: var(--ink); }
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.member-card { background: var(--bg); padding: clamp(22px, 3.5vw, 34px); }
+.member-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px; position: relative;
+}
+.member-avatar::after {
+  content: ""; position: absolute; right: -3px; bottom: 6px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+}
+.member-avatar span { font-size: 20px; font-weight: 700; color: var(--gold); }
+.member-role { color: var(--red); font-size: 13px; letter-spacing: 0.2em; margin-bottom: 6px; }
+.member-card h3 { font-size: 20px; margin-bottom: 10px; }
+.member-card h3 .todo { font-size: 14px; margin-left: 8px; }
+.member-meta, .member-quote { color: #d8d4cb; font-size: 15px; }
+.member-meta .todo, .member-quote .todo { margin-left: 8px; }
+.member-duty { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+.member-duty .mono { display: block; color: var(--gold); font-size: 12px; letter-spacing: 0.18em; margin-bottom: 4px; }
+@media (max-width: 820px) { .member-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .member-grid { grid-template-columns: 1fr; } }
