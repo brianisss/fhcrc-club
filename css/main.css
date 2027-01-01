@@ -484,3 +484,6 @@ body { touch-action: manipulation; }
 @keyframes disc-insert{from{transform:translateY(-70%);opacity:0;clip-path:inset(0 0 0 0)}40%{opacity:1}to{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
 .machine-tray{height:150px}
 .tray-slot{left:12px;right:12px;height:14px}
+
+/* 半圓固定露出：機內光碟不旋轉，寬度=縫長 */
+.deck-big.loaded .deck-disc{animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards;clip-path:inset(0 0 50% 0)}
