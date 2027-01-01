@@ -455,3 +455,8 @@ body { touch-action: manipulation; }
 .deck-disc{width:112px;height:112px;left:58px;top:104px}
 .deck-led{right:auto;left:26px;top:58px}
 @media (max-width:640px){.deck-disc{left:calc(50% - 56px);top:72px}}
+
+/* 光碟尺寸適配托盤：直徑 = 托盤高度扣內距，置中於托盤 */
+.machine-tray{height:132px}
+.deck-disc{width:116px;height:116px;left:66px;top:107px}
+@media (max-width:640px){.deck-disc{left:calc(50% - 58px);top:80px}}
