@@ -174,9 +174,12 @@ let warmupCancelled = false;
 
 const portraitMq = window.matchMedia('(max-aspect-ratio: 1/1)');
 function applyViewBox(act) {
-  // 直式手機：Act1 裁成中央方形讓校徽放大，Act2 字標寬幅維持全幅
-  sceneEl.setAttribute('viewBox', portraitMq.matches && act === 1 ? '300 20 680 680' : '0 0 1280 720');
+  const portrait = portraitMq.matches;
+  sceneEl.setAttribute('viewBox', portrait ? (act === 1 ? '300 20 680 680' : '0 0 760 900') : '0 0 1280 720');
+  if (portrait) act2.setAttribute('transform', 'translate(8 240) scale(.58)');
+  else act2.removeAttribute('transform');
 }
+
 portraitMq.addEventListener?.('change', () => applyViewBox(currentAct || 1));
 
 function updateScene() {
@@ -223,7 +226,7 @@ function finish() {
 function resetIris() {
   if (a1Iris.dataset.done) {
     delete a1Iris.dataset.done;
-    document.querySelector('#act1 g g').setAttribute('clip-path', 'url(#act1-iris-clip)');
+    $('act1-iris-group').setAttribute('clip-path', 'url(#act1-iris-clip)');
   }
   a1Iris.setAttribute('r', '0');
 }
@@ -246,7 +249,8 @@ function scrollToContent() {
   document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
 }
 
-enterBtn.addEventListener('click', () => {
+enterBtn.addEventListener('click', (event) => {
+  event.preventDefault();
   if (!finished) finish();
   scrollToContent();
 });
@@ -257,7 +261,7 @@ function tick(ts) {
   if (lastTs === null) lastTs = ts;
   const dt = ts - lastTs;
   lastTs = ts;
-  currentTime += dt;
+  currentTime += Math.min(dt, 64);
   if (currentTime >= TOTAL_DUR) {
     finish();
     return;

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111214" />
   <title>FHCRC｜國立鳳新高中電腦研究社</title>
   <meta name="description" content="國立鳳新高中電腦研究社 FHCRC 社團介紹：關於社團、社課與活動、作品展示與加入方式。" />
-  <link rel="preload" href="js/cover.js?v=11" as="script" />
+  <link rel="preload" href="js/cover.js?v=12" as="script" />
   <!-- 封面關鍵樣式 inline（同步自 css/cover.css），冷啟動不等外部 CSS -->
   <style>
 /* 封面：全屏 SVG 動畫。背景色隨 Act 切換，讓 meet letterbox 與畫面同色。 */
@@ -118,8 +118,8 @@
   .cover-btn { padding: 12px 16px; font-size: 13px; min-height: 44px; }
 }
   </style>
-  <noscript><style>.cover-warmup { display: none; }</style></noscript>
-  <link rel="stylesheet" href="css/main.css?v=28" />
+  <noscript><style>.cover-warmup { display: none; } .cover-btn { text-decoration: none; } #act1 { display: none; } #act2 { display: inline !important; } #a2-wordmark-g, #a2-big-fhcrc, #a2-glyph, #a2-subtitle { opacity: 1; }</style></noscript>
+  <link rel="stylesheet" href="css/main.css?v=29" />
 </head>
 <body>
   <!-- ===== 封面：使用者 2026-12-31 新版 SVG 動畫（原樣保留，僅移除播放器外觀） ===== -->
@@ -193,7 +193,7 @@
                     <!-- Fine opening perimeter trace -->
                     <circle id="a1-draw-ring" r="212" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" transform="rotate(-90)" opacity="0" />
 
-                    <g clip-path="url(#act1-iris-clip)">
+                    <g id="act1-iris-group" clip-path="url(#act1-iris-clip)">
                       <!-- Outer red rim (#da251e) -->
                       <circle r="212" fill="#da251e" />
                       <!-- Ivory white band with subtle ceramic depth -->
@@ -408,7 +408,7 @@
     </div>
     <div class="cover-warmup" id="coverWarmup" aria-hidden="true"></div>
     <div class="cover-actions">
-      <button type="button" class="cover-btn cover-btn-primary" id="enterBtn">進入網站 ↓</button>
+      <a class="cover-btn cover-btn-primary" id="enterBtn" href="#about">進入網站 ↓</a>
     </div>
   </section>
 
@@ -599,7 +599,7 @@
     <p class="footer-meta mono">FENG HSIN COMPUTER RESEARCH CLUB</p>
   </footer>
 
-  <script src="js/cover.js?v=11"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/cover.js?v=12"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

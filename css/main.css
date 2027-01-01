@@ -329,7 +329,7 @@ body { touch-action: manipulation; }
 .archive-list a{color:inherit}
 
 /* 歷屆社課 / 歷史簡報頁面：優雅版 */
-.archive-hero{padding:clamp(48px,10vh,96px) 0 8px}
+.archive-hero{padding:clamp(48px,10vh,96px) clamp(16px,5vw,40px) 40px}
 .archive-hero .section-label{letter-spacing:.32em}
 .archive-hero h2{font-size:clamp(40px,7vw,72px);line-height:1.08;margin:14px 0 18px;font-weight:800}
 .archive-hero .hero-rule{width:64px;height:3px;background:var(--red);margin:26px 0}
@@ -376,137 +376,167 @@ body { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce){.cd-player:hover .cd-disc,.cd-player.loading .cd-disc{animation:none;transition:none}}
 
 /* 頁內選片：光碟架 + 光碟機 */
-.disc-stage{display:grid;grid-template-columns:1fr;gap:28px;margin-top:40px}
-.disc-shelf{display:flex;gap:22px;flex-wrap:wrap;padding:26px;border:1px solid var(--line,#2a2c30);background:rgba(255,255,255,.015)}
-.disc-item{display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:inherit;cursor:pointer;padding:6px;font:inherit}
-.disc-item .cd-disc{width:96px;height:96px}
-.disc-item:hover .cd-disc{animation:cd-spin 1.8s linear infinite}
-.disc-item.selected .cd-disc{box-shadow:0 0 0 2px var(--red),0 12px 30px rgba(0,0,0,.55)}
-.disc-item .disc-name{font-size:13px;letter-spacing:.08em;color:var(--muted,#9a978f)}
-.disc-item.selected .disc-name{color:#f3f0e8}
-.deck-big{position:relative;border:1px solid var(--line,#2a2c30);border-radius:8px;background:linear-gradient(180deg,#1c1d20,#121315);padding:34px;overflow:hidden;min-height:230px}
-.deck-big .cd-slot{height:120px;width:14px}
-.deck-disc{position:absolute;left:34px;top:calc(50% - 75px);width:150px;height:150px;transform:translateX(-210px);transition:transform .8s cubic-bezier(.6,0,.2,1)}
-.deck-big.loaded .deck-disc{transform:translateX(0);animation:cd-spin 2.4s linear infinite}
-.deck-info{margin-left:190px;opacity:.35;transition:opacity .5s .35s}
-.deck-big.loaded .deck-info{opacity:1}
-.deck-info .cd-meta-label{display:block;margin-bottom:8px}
-.deck-info h3{font-size:28px;margin:0 0 12px}
-.deck-info p{color:var(--muted,#9a978f);line-height:1.9;max-width:520px}
-.deck-led{position:absolute;right:22px;top:20px;width:9px;height:9px;border-radius:50%;background:#3a3d42;transition:background .3s,box-shadow .3s}
-.deck-big.loaded .deck-led{background:var(--red);box-shadow:0 0 12px var(--red)}
-@media (max-width:640px){.deck-info{margin-left:0;margin-top:170px}.deck-disc{left:calc(50% - 75px);top:24px;transform:translateY(-230px)}.deck-big.loaded .deck-disc{transform:translateY(0)}}
 
-/* 光碟機精修：參考真實桌上型 CD 播放機 */
-.cd-disc{background:
-  radial-gradient(circle at 50% 50%,transparent 0 13%,rgba(255,255,255,.14) 13.5%,transparent 15%),
-  repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
-  conic-gradient(from 215deg,#4a4e55,#151619 16%,#6b7078 30%,#1a1b1e 46%,#555a62 60%,#101113 76%,#454a51 90%,#2a2c30);
-  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 16px rgba(255,255,255,.025),inset 0 0 0 32px rgba(218,37,30,.15),inset 0 -18px 28px rgba(0,0,0,.35)}
-.cd-hole{background:radial-gradient(circle,#26282c 0 42%,#111214 43% 68%,#3c4046 69% 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
-.cd-label{top:20px;color:rgba(243,240,232,.85);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.deck-big{background:linear-gradient(180deg,#232428 0,#191a1d 6%,#141518 55%,#0f1012 100%);
-  border:1px solid #33363c;border-radius:10px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -14px 28px rgba(0,0,0,.45),0 22px 48px rgba(0,0,0,.45)}
-.deck-big::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
-.deck-big::after{content:"COMPACT DISC DIGITAL AUDIO";position:absolute;right:22px;bottom:16px;font-family:Consolas,monospace;font-size:9px;letter-spacing:.34em;color:rgba(243,240,232,.32)}
-.deck-big .cd-slot{width:16px;height:150px;background:linear-gradient(90deg,#050607,#0b0c0d 70%,#1d1e21);border-right:1px solid #3a3d42;box-shadow:inset -3px 0 6px rgba(0,0,0,.9),1px 0 0 rgba(255,255,255,.05)}
-.deck-led{width:10px;height:10px;border:1px solid rgba(255,255,255,.18)}
-.deck-info .cd-meta-label{color:#ff5a52;text-shadow:0 0 8px rgba(218,37,30,.55)}
-.cd-deck{background:linear-gradient(180deg,#212226,#141518 60%,#101113);border-color:#33363c;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 36px rgba(0,0,0,.4)}
-.cd-deck .cd-slot{height:78px;background:linear-gradient(90deg,#050607,#0b0c0d 70%,#1d1e21);box-shadow:inset -3px 0 6px rgba(0,0,0,.9)}
-.cd-play{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.4)}
-.disc-shelf{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));border-color:#2e3036;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-
-/* 一台真正的光碟機：機身外殼 */
-.deck-big{padding:0;background:none;border:0;box-shadow:none;overflow:visible;min-height:0}
-.deck-big::before,.deck-big::after{content:none}
-.machine{position:relative;border-radius:14px;padding:22px 26px 18px;
-  background:linear-gradient(180deg,#2a2b2f 0,#1d1e21 8%,#16171a 60%,#101113 100%);
-  border:1px solid #3a3d42;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -18px 32px rgba(0,0,0,.5),0 28px 56px rgba(0,0,0,.55)}
-.machine-top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07)}
-.machine-brand{font-size:15px;font-weight:800;letter-spacing:.34em;color:#f3f0e8}
-.machine-model{font-size:9.5px;letter-spacing:.3em;color:rgba(243,240,232,.4)}
-.machine-face{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;padding-top:20px}
-.machine-tray{position:relative;height:118px;border-radius:8px;background:linear-gradient(180deg,#101113,#17181b);border:1px solid #2c2e33;box-shadow:inset 0 2px 10px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.05)}
-.tray-slot{position:absolute;left:14px;right:14px;top:50%;height:10px;transform:translateY(-50%);border-radius:5px;background:#050607;box-shadow:inset 0 2px 5px #000,0 1px 0 rgba(255,255,255,.08)}
-.tray-label{position:absolute;left:16px;bottom:10px;font-size:8.5px;letter-spacing:.34em;color:rgba(243,240,232,.35)}
-.machine-display{height:118px;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px;
-  background:linear-gradient(180deg,#0a1410,#0d1a13);border:1px solid #22352a;box-shadow:inset 0 2px 14px rgba(0,0,0,.85)}
-.display-track{font-size:13px;letter-spacing:.24em;color:#7dffb0;text-shadow:0 0 9px rgba(80,255,150,.65)}
-.display-time{font-size:30px;letter-spacing:.14em;color:#7dffb0;text-shadow:0 0 12px rgba(80,255,150,.7)}
-.machine-controls{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-top:4px}
-.m-btn{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:13px;color:#d8d5cc;
-  background:linear-gradient(180deg,#2e3034,#1b1c1f);border:1px solid #3a3d42;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.45)}
-.m-btn-play{color:#fff;background:linear-gradient(180deg,#e5322a,#b51d16);border-color:#7d130d}
-.m-knob{margin-left:auto;width:52px;height:52px;border-radius:50%;position:relative;
-  background:conic-gradient(from 200deg,#3c4046,#17181b 30%,#4a4e55 55%,#141518 80%,#33363c);
-  border:1px solid #454a51;box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
-.m-knob::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:12px;transform:translateX(-50%);border-radius:2px;background:var(--red)}
-.machine-feet{display:flex;justify-content:space-between;padding:14px 30px 0}
-.machine-feet span{width:64px;height:8px;border-radius:0 0 6px 6px;background:#0a0b0c;box-shadow:inset 0 -2px 4px rgba(255,255,255,.06)}
-.deck-disc{z-index:3;left:44px;top:96px}
-.deck-info{margin:26px 6px 0}
-.deck-led{right:26px;top:24px;z-index:4}
-@media (max-width:640px){.machine-face{grid-template-columns:1fr}.deck-disc{left:calc(50% - 75px);top:64px}.deck-info{margin-top:26px}}
-
-/* 光碟機修正：光碟縮小不壓按鈕，指示燈避開型號字 */
-.deck-disc{width:112px;height:112px;left:58px;top:104px}
-.deck-led{right:auto;left:26px;top:58px}
-@media (max-width:640px){.deck-disc{left:calc(50% - 56px);top:72px}}
-
-/* 光碟尺寸適配托盤：直徑 = 托盤高度扣內距，置中於托盤 */
-.machine-tray{height:132px}
-.deck-disc{width:116px;height:116px;left:66px;top:107px}
-@media (max-width:640px){.deck-disc{left:calc(50% - 58px);top:80px}}
-
-/* 光碟從上方插入托盤 */
-.deck-disc{transform:translateY(-300px)}
-.deck-big.loaded .deck-disc{transform:translateY(0)}
-
-/* 光碟上移對齊托盤內緣 */
-.deck-disc{top:98px}
-@media (max-width:640px){.deck-disc{top:72px}}
-
-/* 只插入不飛起：退片往下沉入機身消失 */
-.deck-disc{transform:translateY(-320px);opacity:0;transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .3s ease}
-.deck-big.loaded .deck-disc{transform:translateY(0);opacity:1}
-.deck-big:not(.loaded) .deck-disc{transform:translateY(26px) scale(.94);opacity:0}
-
-/* 插入動畫：每次進片從上方落入，退片沉入消失不飛起 */
-@keyframes disc-insert{from{transform:translateY(-320px);opacity:0}30%{opacity:1}to{transform:translateY(0);opacity:1}}
-.deck-big.loaded .deck-disc{animation:disc-insert .8s cubic-bezier(.6,0,.2,1),cd-spin 2.4s linear infinite .8s}
-
-/* 光碟插入縫：一半覆蓋一半露出，寬度符合縫長 */
-.deck-big.loaded .deck-disc{clip-path:inset(0 0 50% 0)}
-.deck-big:not(.loaded) .deck-disc{clip-path:inset(0 0 100% 0)}
-@keyframes disc-insert{from{transform:translateY(-70%);opacity:0;clip-path:inset(0 0 0 0)}40%{opacity:1}to{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
-.machine-tray{height:150px}
-.tray-slot{left:12px;right:12px;height:14px}
-
-/* 半圓固定露出：機內光碟不旋轉，寬度=縫長 */
-.deck-big.loaded .deck-disc{animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards;clip-path:inset(0 0 50% 0)}
-
-/* 縫長與光碟同寬，托盤收窄避免半圓過大 */
-.machine-tray{max-width:400px}
-
-/* 半圓固定裁切，碟面紋路旋轉 */
-@property --disc-angle{syntax:'<angle>';initial-value:215deg;inherits:false}
-@keyframes disc-face-spin{to{--disc-angle:575deg}}
-.deck-big.loaded .deck-disc{
+/* 光碟架與播放機 */
+.disc-stage { display: grid; gap: 28px; margin-top: 36px; }
+.disc-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 12px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+}
+.disc-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.disc-item .cd-disc { width: min(96px, 100%); height: auto; aspect-ratio: 1; }
+.disc-item .disc-name { font-size: 14px; color: var(--muted); }
+.disc-item:hover, .disc-item.selected { background: rgba(255,255,255,.035); }
+.disc-item.selected { border-color: rgba(218,37,30,.75); }
+.disc-item.selected .disc-name { color: var(--ink); }
+.disc-item:focus-visible, .m-btn:focus-visible, .cd-player:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.cd-disc {
   background:
-  radial-gradient(circle at 50% 50%,transparent 0 13%,rgba(255,255,255,.14) 13.5%,transparent 15%),
-  repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
-  conic-gradient(from var(--disc-angle),#4a4e55,#151619 16%,#6b7078 30%,#1a1b1e 46%,#555a62 60%,#101113 76%,#454a51 90%,#2a2c30);
-  animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards,disc-face-spin 2.4s linear infinite}
-.deck-big.loaded .deck-disc .cd-label{animation:cd-spin 2.4s linear infinite;transform-origin:50% 900%}
+    radial-gradient(circle at 50% 50%, transparent 0 13%, rgba(255,255,255,.16) 13.5%, transparent 15%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 1px, transparent 1px 3px),
+    conic-gradient(from 215deg, #4a4e55, #151619 16%, #6b7078 30%, #1a1b1e 46%, #555a62 60%, #101113 76%, #454a51 90%, #2a2c30);
+  box-shadow: 0 10px 22px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.cd-hole {
+  width: 19%; height: 19%;
+  background: radial-gradient(circle, #26282c 0 42%, #111214 43% 68%, #3c4046 69%);
+}
+.cd-label { top: 18%; color: #e8e5dc; white-space: nowrap; }
+.deck-big { position: relative; min-width: 0; }
+.machine {
+  position: relative;
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid #393b40;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #292a2e, #1b1c20 12%, #151619 65%, #101113);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 38px rgba(0,0,0,.42);
+}
+.machine-top { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.machine-brand { font-size: 15px; font-weight: 800; letter-spacing: .28em; }
+.machine-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(130px, .8fr);
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+.machine-tray {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 2 / 1;
+  border: 1px solid #303238;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #101113, #191a1e);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.75);
+}
+.tray-slot {
+  position: absolute;
+  top: calc(100% - 8px); left: 12px; right: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  background: #050607;
+  box-shadow: inset 0 2px 5px #000, 0 1px 0 rgba(255,255,255,.18);
+}
+/* 遮擋固定在機口，碟面在遮擋後方旋轉。 */
+.deck-disc-window {
+  position: absolute;
+  z-index: 2;
+  left: 12px; right: 12px; top: calc(100% - 8px);
+  height: 0;
+  clip-path: inset(-100vmax 0 0 0);
+  pointer-events: none;
+}
+.deck-disc {
+  display: block;
+  position: absolute;
+  bottom: 0; left: 0; width: 100%;
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translateY(0);
+}
+.disc-face { display: block; width: 100%; height: 100%; }
+.deck-big.loaded .deck-disc {
+  opacity: 1;
+  transform: translateY(50%);
+  animation: disc-insert .8s cubic-bezier(.6,0,.2,1) both;
+}
+@keyframes disc-insert {
+  from { transform: translateY(0); opacity: .5; }
+  to { transform: translateY(50%); opacity: 1; }
+}
+.deck-big.playing .disc-face { animation: cd-spin 2.4s linear infinite; }
+.machine-display {
+  min-width: 0;
+  min-height: 90px;
+  padding: 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  border: 1px solid #263a2e;
+  border-radius: 8px;
+  background: linear-gradient(#0a1410, #0d1a13);
+  box-shadow: inset 0 2px 12px rgba(0,0,0,.7);
+}
+.display-track, .display-time { color: #8ef8b9; text-shadow: 0 0 8px rgba(80,255,150,.35); }
+.display-track { font-size: clamp(10px, 1.5vw, 14px); letter-spacing: .12em; }
+.display-time { font-size: clamp(20px, 3vw, 30px); letter-spacing: .08em; }
+.machine-controls {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 10px;
+  padding-top: 4px;
+}
+.m-btn {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #41444a; border-radius: 8px;
+  background: linear-gradient(#303237, #1b1c1f);
+  color: var(--ink); font: inherit; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+.m-btn:hover { border-color: var(--gold); }
+.m-btn:active { transform: translateY(1px); }
+.m-btn-play { background: linear-gradient(#e5322a, #b51d16); border-color: #8d2119; color: white; }
+.m-knob {
+  margin-left: auto; width: 40px; height: 40px; border-radius: 50%;
+  background: conic-gradient(from 200deg,#3c4046,#17181b 30%,#4a4e55 55%,#141518 80%,#33363c);
+  border: 1px solid #454a51;
+}
+.machine-feet { position: absolute; left: 26px; right: 26px; bottom: -6px; display: flex; justify-content: space-between; pointer-events: none; }
+.machine-feet span { width: 48px; height: 6px; background: #090a0b; border-radius: 0 0 5px 5px; }
+.deck-info { margin: 20px 2px 0; }
+.cd-meta-label { display: block; color: #ff746b; font-size: 12px; letter-spacing: .16em; }
+.deck-info h3 { font-size: clamp(22px, 3vw, 28px); margin: 6px 0; }
+.deck-info p { color: var(--muted); max-width: 620px; }
+.deck-big:not(.loaded) .display-track { color: #a5b4aa; }
+@media (max-width: 560px) {
+  .machine-face { grid-template-columns: 1fr; gap: 12px; }
+  .machine-tray { max-width: none; }
+  .machine-display { min-height: 64px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .machine-controls { gap: 8px; }
+  .m-knob { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-big.loaded .deck-disc, .deck-big.playing .disc-face { animation: none; }
+}
 
-/* 精簡字體：只留品牌與 LCD */
-.deck-big::after{content:none}
-.machine-top{justify-content:flex-start}
-
-/* 插入前整張可見，接近縫口才開始被覆蓋 */
-@keyframes disc-insert{0%{transform:translateY(-85%);opacity:1;clip-path:inset(0 0 0 0)}70%{transform:translateY(-18%);opacity:1;clip-path:inset(0 0 0 0)}100%{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
-button.m-btn{cursor:pointer;font:inherit}
-button.m-btn:active{transform:translateY(1px)}
+.cover-btn { text-decoration: none; }

@@ -79,58 +79,110 @@
     });
 })();
 
-// 光碟入口：點擊後光碟滑入光碟機再進頁面
+
+// 首頁入口保留一般連結操作與返回頁面時的正常狀態。
 document.querySelectorAll('.cd-player').forEach(function (el) {
   el.addEventListener('click', function (e) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     e.preventDefault();
+    if (el.classList.contains('loading')) return;
     el.classList.add('loading');
-    setTimeout(function () { window.location.href = el.href; }, 720);
+    setTimeout(function () { window.location.href = el.href; }, 520);
+  });
+});
+window.addEventListener('pageshow', function () {
+  document.querySelectorAll('.cd-player.loading').forEach(function (el) {
+    el.classList.remove('loading');
   });
 });
 
-// 頁內選片：點光碟，光碟滑入光碟機並顯示內容
+// 選片、播放與退片共用同一份狀態。
 (function () {
   var deck = document.getElementById('deck');
   if (!deck) return;
-  var items = document.querySelectorAll('.disc-item');
-  function load(item) {
-    items.forEach(function (i) { i.classList.remove('selected'); });
-    item.classList.add('selected');
-    deck.classList.remove('loaded');
-    setTimeout(function () {
-      document.getElementById('deckLabel').textContent = item.dataset.label;
-      document.getElementById('deckMeta').textContent = item.dataset.label;
-      document.getElementById('deckTitle').textContent = item.dataset.title;
-      document.getElementById('deckDesc').textContent = item.dataset.desc;
-      var dt=document.getElementById('displayTrack'); if(dt) dt.textContent='TRACK '+item.dataset.label.slice(-2);
-      deck.classList.add('loaded');
-    }, 850);
-  }
-  items.forEach(function (item) { item.addEventListener('click', function () { load(item); }); });
-  function step(dir){ var cur=0; items.forEach(function(i,idx){ if(i.classList.contains('selected')) cur=idx; }); load(items[(cur+dir+items.length)%items.length]); }
-  var bp=document.getElementById('btnPrev'), bn=document.getElementById('btnNext'), bj=document.getElementById('btnEject'), bpl=document.getElementById('btnPlay');
-  if(bp) bp.addEventListener('click',function(){step(-1);});
-  if(bn) bn.addEventListener('click',function(){step(1);});
-  if(bj) bj.addEventListener('click',function(){ deck.classList.remove('loaded'); items.forEach(function(i){i.classList.remove('selected');}); document.getElementById('deckMeta').textContent='NO DISC'; var dt=document.getElementById('displayTrack'); if(dt) dt.textContent='NO DISC'; });
-  if(bpl) bpl.addEventListener('click',function(){ if(!deck.classList.contains('loaded')&&items.length) load(items[0]); });
-  if (items.length) load(items[0]);
-})();
+  var items = Array.from(document.querySelectorAll('.disc-item'));
+  if (!items.length) return;
+  var get = function (id) { return document.getElementById(id); };
+  var play = get('btnPlay');
+  var current = -1;
+  var playing = false;
+  var elapsed = 0;
+  var started = 0;
+  var timer = null;
 
-// 光碟精確對齊托盤：量測托盤位置後定位，視窗縮放自動重算
-(function () {
-  var deck = document.getElementById('deck');
-  if (!deck) return;
-  var disc = deck.querySelector('.deck-disc');
-  var tray = deck.querySelector('.machine-tray');
-  function align() {
-    if (!disc || !tray) return;
-    var d = deck.getBoundingClientRect(), t = tray.getBoundingClientRect();
-    var size = t.width - 24;
-    disc.style.width = size + 'px'; disc.style.height = size + 'px';
-    disc.style.left = (t.left - d.left + (t.width - size) / 2) + 'px';
-    disc.style.top = (t.top - d.top + t.height / 2 - size / 2) + 'px';
+  function showTime() {
+    var ms = elapsed + (playing ? performance.now() - started : 0);
+    var seconds = Math.floor(ms / 1000);
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    get('displayTime').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
   }
-  window.addEventListener('resize', align);
-  align(); setTimeout(align, 300);
+
+  function setPlaying(value) {
+    if (playing === value) return;
+    if (playing) elapsed += performance.now() - started;
+    playing = value;
+    if (timer !== null) { clearInterval(timer); timer = null; }
+    if (playing) {
+      started = performance.now();
+      timer = setInterval(showTime, 200);
+    }
+    deck.classList.toggle('playing', playing);
+    play.textContent = playing ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', playing ? '暫停' : '播放');
+    play.setAttribute('aria-pressed', String(playing));
+    showTime();
+  }
+
+  function select(index) {
+    setPlaying(false);
+    elapsed = 0;
+    current = index;
+    items.forEach(function (item, i) {
+      item.classList.toggle('selected', i === index);
+      item.setAttribute('aria-pressed', String(i === index));
+    });
+    var item = items[index];
+    get('deckLabel').textContent = item.dataset.label;
+    get('deckMeta').textContent = item.dataset.label;
+    get('deckTitle').textContent = item.dataset.title;
+    get('deckDesc').textContent = item.dataset.desc;
+    get('displayTrack').textContent = 'TRACK ' + item.dataset.label.slice(-2);
+    // 重新選片時重播插入動畫，快速切換不會留下延遲更新。
+    deck.classList.remove('loaded');
+    void deck.offsetWidth;
+    deck.classList.add('loaded');
+    showTime();
+  }
+
+  function step(direction) {
+    select(current < 0 ? (direction > 0 ? 0 : items.length - 1) :
+      (current + direction + items.length) % items.length);
+  }
+
+  items.forEach(function (item, index) {
+    item.addEventListener('click', function () { select(index); });
+  });
+  get('btnPrev').addEventListener('click', function () { step(-1); });
+  get('btnNext').addEventListener('click', function () { step(1); });
+  play.addEventListener('click', function () {
+    if (current < 0) select(0);
+    setPlaying(!playing);
+  });
+  get('btnEject').addEventListener('click', function () {
+    setPlaying(false);
+    current = -1;
+    elapsed = 0;
+    deck.classList.remove('loaded');
+    items.forEach(function (item) {
+      item.classList.remove('selected');
+      item.setAttribute('aria-pressed', 'false');
+    });
+    get('deckMeta').textContent = 'NO DISC';
+    get('displayTrack').textContent = 'NO DISC';
+    get('deckTitle').textContent = '尚未選片';
+    get('deckDesc').textContent = '請從光碟架選擇一張光碟。';
+    showTime();
+  });
+  select(0);
 })();

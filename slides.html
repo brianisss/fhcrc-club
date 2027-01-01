@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111214" />
   <title>歷史簡報｜FHCRC 國立鳳新高中電腦研究社</title>
-  <link rel="stylesheet" href="css/main.css?v=28" />
+  <link rel="stylesheet" href="css/main.css?v=29" />
 </head>
 <body>
   <header class="site-nav">
@@ -29,42 +29,44 @@
       <div class="hero-rule" aria-hidden="true"></div>
       <p>待填</p>
       <div class="disc-stage">
-        <div class="disc-shelf" role="listbox" aria-label="選擇光碟">
-          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="SLIDE 01">
+        <div class="disc-shelf" role="group" aria-label="選擇光碟">
+          <button type="button" class="disc-item" aria-pressed="false" data-title="待填" data-desc="待填" data-label="SLIDE 01">
             <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDE 01</span></span>
             <span class="disc-name">待填</span>
           </button>
-          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="SLIDE 02">
+          <button type="button" class="disc-item" aria-pressed="false" data-title="待填" data-desc="待填" data-label="SLIDE 02">
             <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDE 02</span></span>
             <span class="disc-name">待填</span>
           </button>
-          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="SLIDE 03">
+          <button type="button" class="disc-item" aria-pressed="false" data-title="待填" data-desc="待填" data-label="SLIDE 03">
             <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDE 03</span></span>
             <span class="disc-name">待填</span>
           </button>
-          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="SLIDE 04">
+          <button type="button" class="disc-item" aria-pressed="false" data-title="待填" data-desc="待填" data-label="SLIDE 04">
             <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">SLIDE 04</span></span>
             <span class="disc-name">待填</span>
           </button>
         </div>
         <div class="deck-big" id="deck">
-          <div class="machine" aria-hidden="true">
+          <div class="machine">
             <div class="machine-top"><span class="machine-brand mono">FHCRC</span></div>
             <div class="machine-face">
-              <div class="machine-tray"><span class="tray-slot"></span></div>
-              <div class="machine-display"><span class="display-track mono" id="displayTrack">TRACK 01</span><span class="display-time mono">00:00</span></div>
+              <div class="machine-tray">
+                <span class="tray-slot" aria-hidden="true"></span>
+                <span class="deck-disc-window" aria-hidden="true">
+                  <span class="deck-disc"><span class="cd-disc disc-face"><span class="cd-hole"></span><span class="cd-label mono" id="deckLabel">DISC</span></span></span>
+                </span>
+              </div>
+              <div class="machine-display"><span class="display-track mono" id="displayTrack">TRACK 01</span><span class="display-time mono" id="displayTime">00:00</span></div>
               <div class="machine-controls">
-                <button type="button" class="m-btn" id="btnPrev" aria-label="上一張">⏮</button><button type="button" class="m-btn m-btn-play" id="btnPlay" aria-label="播放">▶</button><button type="button" class="m-btn" id="btnNext" aria-label="下一張">⏭</button><button type="button" class="m-btn" id="btnEject" aria-label="退片">⏏</button>
+                <button type="button" class="m-btn" id="btnPrev" aria-label="上一張">⏮</button><button type="button" class="m-btn m-btn-play" id="btnPlay" aria-label="播放" aria-pressed="false">▶</button><button type="button" class="m-btn" id="btnNext" aria-label="下一張">⏭</button><button type="button" class="m-btn" id="btnEject" aria-label="退片">⏏</button>
                 <span class="m-knob"></span>
               </div>
             </div>
             <div class="machine-feet"><span></span><span></span></div>
           </div>
-          <span class="cd-slot" aria-hidden="true"></span>
-          <span class="deck-led" aria-hidden="true"></span>
-          <span class="cd-disc deck-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono" id="deckLabel">SLIDES</span></span>
           <div class="deck-info">
-            <span class="cd-meta-label mono" id="deckMeta">NO DISC</span>
+            <span class="cd-meta-label mono" id="deckMeta" aria-live="polite">NO DISC</span>
             <h3 id="deckTitle">待填</h3>
             <p id="deckDesc">待填</p>
           </div>
@@ -78,6 +80,6 @@
     <p>國立鳳新高中電腦研究社</p>
     <p class="footer-meta mono">FENG HSIN COMPUTER RESEARCH CLUB</p>
   </footer>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>
