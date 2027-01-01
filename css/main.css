@@ -505,3 +505,6 @@ body { touch-action: manipulation; }
 /* 精簡字體：只留品牌與 LCD */
 .deck-big::after{content:none}
 .machine-top{justify-content:flex-start}
+
+/* 插入前整張可見，接近縫口才開始被覆蓋 */
+@keyframes disc-insert{0%{transform:translateY(-85%);opacity:1;clip-path:inset(0 0 0 0)}70%{transform:translateY(-18%);opacity:1;clip-path:inset(0 0 0 0)}100%{transform:translateY(0);opacity:1;clip-path:inset(0 0 50% 0)}}
