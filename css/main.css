@@ -450,3 +450,8 @@ body { touch-action: manipulation; }
 .deck-info{margin:26px 6px 0}
 .deck-led{right:26px;top:24px;z-index:4}
 @media (max-width:640px){.machine-face{grid-template-columns:1fr}.deck-disc{left:calc(50% - 75px);top:64px}.deck-info{margin-top:26px}}
+
+/* 光碟機修正：光碟縮小不壓按鈕，指示燈避開型號字 */
+.deck-disc{width:112px;height:112px;left:58px;top:104px}
+.deck-led{right:auto;left:26px;top:58px}
+@media (max-width:640px){.deck-disc{left:calc(50% - 56px);top:72px}}
