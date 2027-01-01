@@ -38,7 +38,10 @@
   overlay.hidden = true;
   overlay.innerHTML = `<div class="edit-panel" role="dialog" aria-label="編輯社團資料">
     <div class="edit-head"><strong>編輯社團資料</strong><button class="edit-close" aria-label="關閉">✕</button></div>
-    <p class="edit-note">改完按「儲存預覽」只會存在這台裝置；按「送到源專案」會下載 data.json 並開啟 GitHub 上傳頁，把檔案拖進去 commit，之後所有人看到的都會更新。</p>
+    <p class="edit-note">改完按「儲存預覽」只會存在這台裝置。登入 GitHub 後按「送到源專案」會直接 commit 回 repo，所有人看到的都會更新。Token 只存在這次瀏覽階段，不會上傳到網站。</p>
+    <label class="edit-field"><span>GitHub Token（fine-grained，只給 fhcrc-club 的 Contents 讀寫）</span>
+    <input type="password" class="edit-token" placeholder="github_pat_..." autocomplete="off"></label>
+    <p class="edit-status"></p>
     <form class="edit-form"></form>
     <div class="edit-actions">
       <button type="button" class="edit-save">儲存預覽</button>
@@ -77,16 +80,35 @@
     localStorage.removeItem(KEY);
     location.reload();
   });
-  overlay.querySelector('.edit-send').addEventListener('click', () => {
+  const tokenInput = overlay.querySelector('.edit-token');
+  const status = overlay.querySelector('.edit-status');
+  tokenInput.value = sessionStorage.getItem('fhcrc-gh-token') || '';
+  overlay.querySelector('.edit-send').addEventListener('click', async () => {
     const data = collect();
     localStorage.setItem(KEY, JSON.stringify(data));
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'data.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-    window.open('https://github.com/brianisss/fhcrc-club/upload/main', '_blank');
+    const token = tokenInput.value.trim();
+    if (!token) { status.textContent = '先貼上 GitHub Token 才能直接送回源專案。'; return; }
+    sessionStorage.setItem('fhcrc-gh-token', token);
+    status.textContent = '登入驗證中…';
+    const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+    try {
+      const me = await fetch('https://api.github.com/user', { headers }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      status.textContent = '已登入 ' + me.login + '，送出中…';
+      const api = 'https://api.github.com/repos/brianisss/fhcrc-club/contents/data.json';
+      const cur = await fetch(api + '?ref=main', { headers }).then(r => r.ok ? r.json() : null);
+      const body = {
+        message: '更新社團資料 data.json（網站編輯入口）',
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2) + '\n'))),
+        branch: 'main',
+      };
+      if (cur && cur.sha) body.sha = cur.sha;
+      const res = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('GitHub 回應 ' + res.status);
+      apply(data);
+      status.textContent = '已 commit 回源專案，Vercel 重新部署後所有人都會看到新資料。';
+    } catch (e) {
+      status.textContent = '送出失敗：' + e.message + '。確認 Token 有給 fhcrc-club 的 Contents 讀寫權限。';
+    }
   });
   if (new URLSearchParams(location.search).has('edit')) overlay.hidden = false;
 })();
