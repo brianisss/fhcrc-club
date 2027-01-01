@@ -464,3 +464,7 @@ body { touch-action: manipulation; }
 /* 光碟從上方插入托盤 */
 .deck-disc{transform:translateY(-300px)}
 .deck-big.loaded .deck-disc{transform:translateY(0)}
+
+/* 光碟上移對齊托盤內緣 */
+.deck-disc{top:98px}
+@media (max-width:640px){.deck-disc{top:72px}}

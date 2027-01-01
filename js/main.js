@@ -103,8 +103,9 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
       document.getElementById('deckMeta').textContent = item.dataset.label;
       document.getElementById('deckTitle').textContent = item.dataset.title;
       document.getElementById('deckDesc').textContent = item.dataset.desc;
+      var dt=document.getElementById('displayTrack'); if(dt) dt.textContent='TRACK '+item.dataset.label.slice(-2);
       deck.classList.add('loaded');
-    }, 450);
+    }, 850);
   }
   items.forEach(function (item) { item.addEventListener('click', function () { load(item); }); });
   if (items.length) load(items[0]);
