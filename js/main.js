@@ -88,3 +88,24 @@ document.querySelectorAll('.cd-player').forEach(function (el) {
     setTimeout(function () { window.location.href = el.href; }, 720);
   });
 });
+
+// 頁內選片：點光碟，光碟滑入光碟機並顯示內容
+(function () {
+  var deck = document.getElementById('deck');
+  if (!deck) return;
+  var items = document.querySelectorAll('.disc-item');
+  function load(item) {
+    items.forEach(function (i) { i.classList.remove('selected'); });
+    item.classList.add('selected');
+    deck.classList.remove('loaded');
+    setTimeout(function () {
+      document.getElementById('deckLabel').textContent = item.dataset.label;
+      document.getElementById('deckMeta').textContent = item.dataset.label;
+      document.getElementById('deckTitle').textContent = item.dataset.title;
+      document.getElementById('deckDesc').textContent = item.dataset.desc;
+      deck.classList.add('loaded');
+    }, 450);
+  }
+  items.forEach(function (item) { item.addEventListener('click', function () { load(item); }); });
+  if (items.length) load(items[0]);
+})();

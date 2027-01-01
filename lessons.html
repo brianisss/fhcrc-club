@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111214" />
   <title>歷屆社課｜FHCRC 國立鳳新高中電腦研究社</title>
-  <link rel="stylesheet" href="css/main.css?v=11" />
+  <link rel="stylesheet" href="css/main.css?v=12" />
 </head>
 <body>
   <header class="site-nav">
@@ -24,29 +24,39 @@
   </header>
   <main>
     <section class="section archive-hero">
-      <p class="section-label mono">LESSONS</p>
+      <p class="section-label mono">LESSONS ARCHIVE</p>
       <h2>歷屆社課</h2>
       <div class="hero-rule" aria-hidden="true"></div>
       <p>待填</p>
-      <div class="archive-grid">
-        <article class="archive-card">
-          <p class="card-num">01</p>
-          <h3>待填</h3>
-          <p>待填</p>
-          <p class="card-tags mono">待填</p>
-        </article>
-        <article class="archive-card">
-          <p class="card-num">02</p>
-          <h3>待填</h3>
-          <p>待填</p>
-          <p class="card-tags mono">待填</p>
-        </article>
-        <article class="archive-card">
-          <p class="card-num">03</p>
-          <h3>待填</h3>
-          <p>待填</p>
-          <p class="card-tags mono">待填</p>
-        </article>
+      <div class="disc-stage">
+        <div class="disc-shelf" role="listbox" aria-label="選擇光碟">
+          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="LESSON 01">
+            <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSON 01</span></span>
+            <span class="disc-name">待填</span>
+          </button>
+          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="LESSON 02">
+            <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSON 02</span></span>
+            <span class="disc-name">待填</span>
+          </button>
+          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="LESSON 03">
+            <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSON 03</span></span>
+            <span class="disc-name">待填</span>
+          </button>
+          <button type="button" class="disc-item" data-title="待填" data-desc="待填" data-label="LESSON 04">
+            <span class="cd-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono">LESSON 04</span></span>
+            <span class="disc-name">待填</span>
+          </button>
+        </div>
+        <div class="deck-big" id="deck">
+          <span class="cd-slot" aria-hidden="true"></span>
+          <span class="deck-led" aria-hidden="true"></span>
+          <span class="cd-disc deck-disc" aria-hidden="true"><span class="cd-hole"></span><span class="cd-label mono" id="deckLabel">LESSONS</span></span>
+          <div class="deck-info">
+            <span class="cd-meta-label mono" id="deckMeta">NO DISC</span>
+            <h3 id="deckTitle">待填</h3>
+            <p id="deckDesc">待填</p>
+          </div>
+        </div>
       </div>
       <a class="archive-back data-link" href="index.html#activities">← 回社課與活動</a>
     </section>
@@ -56,6 +66,6 @@
     <p>國立鳳新高中電腦研究社</p>
     <p class="footer-meta mono">FENG HSIN COMPUTER RESEARCH CLUB</p>
   </footer>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
