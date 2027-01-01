@@ -490,3 +490,14 @@ body { touch-action: manipulation; }
 
 /* 縫長與光碟同寬，托盤收窄避免半圓過大 */
 .machine-tray{max-width:400px}
+
+/* 半圓固定裁切，碟面紋路旋轉 */
+@property --disc-angle{syntax:'<angle>';initial-value:215deg;inherits:false}
+@keyframes disc-face-spin{to{--disc-angle:575deg}}
+.deck-big.loaded .deck-disc{
+  background:
+  radial-gradient(circle at 50% 50%,transparent 0 13%,rgba(255,255,255,.14) 13.5%,transparent 15%),
+  repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+  conic-gradient(from var(--disc-angle),#4a4e55,#151619 16%,#6b7078 30%,#1a1b1e 46%,#555a62 60%,#101113 76%,#454a51 90%,#2a2c30);
+  animation:disc-insert .8s cubic-bezier(.6,0,.2,1) forwards,disc-face-spin 2.4s linear infinite}
+.deck-big.loaded .deck-disc .cd-label{animation:cd-spin 2.4s linear infinite;transform-origin:50% 900%}
