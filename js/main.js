@@ -24,12 +24,6 @@
       var max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
       toTop.classList.toggle('show', window.scrollY > window.innerHeight);
-      // 封面視差：捲離封面時內容緩慢上移淡出
-      var cover = document.getElementById('cover');
-      if (cover && !reduce) {
-        var p = Math.min(1, window.scrollY / window.innerHeight);
-        cover.style.setProperty('--cover-parallax', p.toFixed(3));
-      }
       ticking = false;
     });
   }
@@ -215,5 +209,4 @@ window.addEventListener('pageshow', function () {
     get('deckDesc').textContent = '請從光碟架選擇一張光碟。'; var dl2=get('deckLink'); if(dl2) dl2.hidden=true;
     showTime();
   });
-  select(0);
 })();

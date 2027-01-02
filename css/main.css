@@ -6,6 +6,7 @@
   --muted: #a8a49b;
   --line: rgba(243, 240, 232, 0.16);
   --red: #da251e;
+  --red-text: #ff6b61;
   --gold: #dfc084;
   --mono: "Consolas", "JetBrains Mono", "Courier New", monospace;
 }
@@ -106,7 +107,7 @@ h3.todo::before, h3.todo::after { content: none; }
   color: var(--muted);
   margin-bottom: 14px;
 }
-.section-num { color: var(--red); font-weight: 700; }
+.section-num { color: var(--red-text); font-weight: 700; }
 .section h2 {
   font-size: clamp(28px, 4.5vw, 40px);
   font-weight: 800;
@@ -153,7 +154,7 @@ h3.todo::before, h3.todo::after { content: none; }
 .card { background: var(--bg); padding: clamp(22px, 3.5vw, 34px); }
 .card-num {
   font-family: var(--mono);
-  color: var(--red);
+  color: var(--red-text);
   font-size: 13px;
   letter-spacing: 0.2em;
   margin-bottom: 18px;
@@ -173,7 +174,7 @@ h3.todo::before, h3.todo::after { content: none; }
   margin-bottom: 26px;
   line-height: 1;
 }
-.work-mark::first-letter { color: var(--red); }
+.work-mark::first-letter { color: var(--red-text); }
 
 /* 活動列 */
 .row-list { border-top: 1px solid var(--line); }
@@ -203,7 +204,7 @@ h3.todo::before, h3.todo::after { content: none; }
 .steps span {
   font-size: 11.5px;
   letter-spacing: 0.22em;
-  color: var(--red);
+  color: var(--red-text);
   white-space: nowrap;
 }
 .faq details { border-top: 1px solid var(--line); }
@@ -280,7 +281,7 @@ h3.todo::before, h3.todo::after { content: none; }
   width: 7px; height: 7px; border-radius: 50%; background: var(--red);
 }
 .member-avatar span { font-size: 20px; font-weight: 700; color: var(--gold); }
-.member-role { color: var(--red); font-size: 13px; letter-spacing: 0.2em; margin-bottom: 6px; }
+.member-role { color: var(--red-text); font-size: 13px; letter-spacing: 0.2em; margin-bottom: 6px; }
 .member-card h3 { font-size: 20px; margin-bottom: 10px; }
 .member-card h3 .todo { font-size: 14px; margin-left: 8px; }
 .member-meta, .member-quote { color: #d8d4cb; font-size: 15px; }
@@ -314,7 +315,7 @@ body { touch-action: manipulation; }
 
 /* 滑動功能：進度條 / 導航高亮 / 進場動畫 / 回到頂部 */
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:60;pointer-events:none}
-.nav-links a.active{color:var(--red);border-bottom:2px solid var(--red)}
+.nav-links a.active{color:var(--red-text);border-bottom:2px solid var(--red)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 .to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;border:1px solid var(--line,#333);background:rgba(17,18,20,.88);color:#f2efe9;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
@@ -433,7 +434,7 @@ body { touch-action: manipulation; }
   margin-left: auto;
   border: 1px solid var(--red);
   border-radius: 50%;
-  color: var(--red);
+  color: var(--red-text);
   font-size: 12px;
   transition: background .2s, color .2s;
 }
@@ -470,7 +471,7 @@ body { touch-action: manipulation; }
   font: inherit;
   cursor: pointer;
 }
-.disc-item .deck-big { position: relative; min-width: 0; }
+.deck-big { position: relative; min-width: 0; }
 .machine {
   position: relative;
   padding: clamp(14px, 3vw, 26px);
@@ -665,7 +666,7 @@ body { touch-action: manipulation; }
 .taste-test .faq summary:active { transform: scale(0.99); }
 
 /* 幹部卡：hover 浮起一階（僅真 hover 裝置），頭像環轉金 */
-.taste-test .member-card { transition: background-color 200ms ease, transform 240ms var(--ease-out); }
+.taste-test .member-card { transition: opacity 480ms var(--ease-out), background-color 200ms ease, transform 240ms var(--ease-out); }
 .taste-test .member-avatar { transition: border-color 200ms ease, transform 240ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .taste-test .nav-links a:hover::after { transform: scaleX(1); }
