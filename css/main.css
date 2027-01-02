@@ -600,3 +600,96 @@ body { touch-action: manipulation; }
 /* 暫停停在原角度不歸位 */
 .deck-big.loaded .disc-face{animation:cd-spin 2.4s linear infinite;animation-play-state:paused}
 .deck-big.playing .disc-face{animation-play-state:running}
+
+/* ===== 設計技能試套（taste-skill / emil-design-eng / improve-animations）=====
+   只作用於 index（body.taste-test），lessons/slides 不受影響。
+   taste: 用留白分組、一個字體想法主導、減少裝飾線的視覺重量。
+   emil: 強 ease-out cubic-bezier(.23,1,.32,1)、UI 動畫 <300ms、
+         hover 只在 (hover:hover) and (pointer:fine)、按壓 scale(.97)、
+         進場 stagger、reduced-motion 保留淡入拿掉位移。 */
+.taste-test {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+.taste-test ::selection { background: var(--red); color: #fff; }
+
+/* 層級：標題放大拉開與內文的尺度差，段落間距拉大用留白分組 */
+.taste-test .section { padding-top: clamp(72px, 11vw, 128px); padding-bottom: clamp(72px, 11vw, 128px); }
+.taste-test .section-head { margin-bottom: clamp(40px, 6vw, 64px); }
+.taste-test .section h2 { font-size: clamp(34px, 5.5vw, 52px); letter-spacing: 0.04em; line-height: 1.18; }
+.taste-test .section-label { letter-spacing: 0.24em; margin-bottom: 18px; }
+.taste-test .section-note { max-width: 38em; line-height: 1.9; }
+.taste-test .lead { font-size: clamp(20px, 2.6vw, 24px); line-height: 1.6; margin-bottom: 20px; }
+.taste-test .about-text p + p { line-height: 1.95; max-width: 36em; }
+
+/* 導航：底線改 scaleX 從左展開（transform，不觸發 layout），按壓回饋 */
+.taste-test .nav-links a { position: relative; border-bottom: none; transition: color 180ms ease; }
+.taste-test .nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--red); transform: scaleX(0); transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+.taste-test .nav-links a.active { border-bottom: none; }
+.taste-test .nav-links a.active::after { transform: scaleX(1); }
+.taste-test .nav-links a:active, .taste-test .nav-brand:active { transform: scale(0.97); }
+.taste-test .nav-brand { transition: transform 160ms var(--ease-out); }
+
+/* 進場：位移縮小、強 ease-out、時長收斂（原 .6s ease / 18px） */
+.taste-test .reveal { transform: translateY(12px); transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+.taste-test .reveal.in { transform: none; }
+
+/* 活動列與資料列：hover 時底色微亮、標題輕移，指出可互動/可讀區塊 */
+.taste-test .row-item { transition: background-color 180ms ease; }
+.taste-test .row-item h3 { transition: transform 220ms var(--ease-out); }
+.taste-test .data-rows > div { transition: background-color 180ms ease; }
+.taste-test .faq summary::after { transition: transform 220ms var(--ease-out); display: inline-block; }
+.taste-test .faq details[open] summary::after { transform: rotate(45deg); }
+.taste-test .faq summary:active { transform: scale(0.99); }
+
+/* 幹部卡：hover 浮起一階（僅真 hover 裝置），頭像環轉金 */
+.taste-test .member-card { transition: background-color 200ms ease, transform 240ms var(--ease-out); }
+.taste-test .member-avatar { transition: border-color 200ms ease, transform 240ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .taste-test .nav-links a:hover::after { transform: scaleX(1); }
+  .taste-test .row-item:hover { background-color: rgba(243, 240, 232, 0.03); }
+  .taste-test .row-item:hover h3 { transform: translateX(4px); }
+  .taste-test .data-rows > div:hover { background-color: rgba(243, 240, 232, 0.03); }
+  .taste-test .member-card:hover { background-color: var(--panel); transform: translateY(-3px); }
+  .taste-test .member-card:hover .member-avatar { border-color: var(--red); transform: scale(1.04); }
+  .taste-test .cd-player:hover .cd-deck { border-color: rgba(243, 240, 232, 0.34); }
+}
+
+/* 光碟入口：邊框過渡具名、按壓回饋、播放鈕時長收斂 */
+.taste-test .cd-deck { transition: border-color 200ms ease; }
+.taste-test .cd-play { transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--ease-out); }
+.taste-test .cd-player:active .cd-play { transform: scale(0.94); }
+.taste-test .cd-player:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* 回頂部：進出同路徑（上移淡入/淡出），按壓回饋 */
+.taste-test .to-top {
+  transform: translateY(8px);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), border-color 180ms ease;
+}
+.taste-test .to-top.show { transform: none; }
+.taste-test .to-top:active { transform: scale(0.94); }
+
+/* 焦點可見性統一（鍵盤操作） */
+.taste-test a:focus-visible, .taste-test summary:focus-visible, .taste-test button:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+
+/* 頁尾：品牌再放大一階，與內容段拉開 */
+.taste-test .site-footer { padding-top: 72px; }
+.taste-test .footer-brand { font-size: 30px; }
+
+@media (max-width: 560px) {
+  .taste-test .section { padding-top: 64px; padding-bottom: 64px; }
+  .taste-test .section-head { margin-bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .taste-test .reveal { transform: none; transition: opacity 200ms ease; }
+  .taste-test .nav-links a::after, .taste-test .row-item h3,
+  .taste-test .member-card, .taste-test .member-avatar,
+  .taste-test .faq summary::after, .taste-test .to-top { transition: none; }
+  .taste-test .to-top { transform: none; }
+}
