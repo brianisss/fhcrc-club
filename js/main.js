@@ -153,13 +153,13 @@ window.addEventListener('pageshow', function () {
   function buildPhotos(){
     if(photosBuilt) return; photosBuilt=true;
     var grid=get('photoGrid'); if(!grid) return;
-    photoNames.forEach(function(name,i){
+    photoNames.slice().forEach(function(name,i){
       var fig=document.createElement('figure'); fig.className='photo-item';
       var btn=document.createElement('button'); btn.type='button'; btn.className='photo-zoom'; btn.setAttribute('aria-label','放大照片 '+(i+1));
       var img=document.createElement('img'); img.src='assets/photos/'+name; img.alt='社團活動照片 '+name; img.loading='lazy';
-      img.onerror=function(){ fig.remove(); };
+      img.onerror=function(){ fig.remove(); var k=photoNames.indexOf(name); if(k>-1) photoNames.splice(k,1); };
       btn.appendChild(img); fig.appendChild(btn); grid.appendChild(fig);
-      btn.addEventListener('click',function(){ openLightbox(i); });
+      btn.addEventListener('click',function(){ openLightbox(photoNames.indexOf(name)); });
     });
   }
   function select(index) {

@@ -712,3 +712,7 @@ body { touch-action: manipulation; }
   .taste-test .faq summary::after, .taste-test .to-top { transition: none; }
   .taste-test .to-top { transform: none; }
 }
+
+/* 幹部卡最後一張補滿整列，避免露出格線底色 */
+@media (min-width:821px){.member-card:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (min-width:561px) and (max-width:820px){.member-card:last-child:nth-child(odd){grid-column:1/-1}}
