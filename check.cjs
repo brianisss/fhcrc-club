@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const read = p => fs.readFileSync(p, 'utf8');
 for (const page of ['index.html', 'lessons.html', 'slides.html']) {
   const html = read(page);
-  assert(html.includes('main.css?v=37'), page + ': CSS version');
+  assert(html.includes('main.css?v=38'), page + ': CSS version');
   assert(html.includes('main.js?v=24'), page + ': JS version');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, page + ': duplicate IDs');
