@@ -120,14 +120,52 @@ window.addEventListener('pageshow', function () {
   }
 
   var photosBuilt=false;
+  var photoNames=["IMG_20261204_144137.jpg", "IMG_20261204_144149.jpg", "IMG_20261204_144209.jpg", "IMG_20261204_161429.jpg", "IMG_20261204_161432.jpg", "IMG_20261204_161444.jpg", "IMG_5354.jpg", "IMG_5355.jpg", "IMG_5356.jpg", "IMG_5357.jpg", "IMG_5358.jpg", "IMG_5359.jpg", "IMG_5360.jpg", "IMG_5361.jpg", "IMG_5444.jpg", "IMG_5445.jpg", "IMG_5446.jpg", "IMG_5447.jpg", "IMG_5448.jpg", "IMG_5449.jpg", "IMG_5730.jpg", "IMG_5731.jpg", "IMG_5732.jpg", "IMG_5733.jpg", "IMG_5734.jpg", "IMG_5735.jpg", "IMG_5736.jpg", "IMG_5737.jpg", "IMG_5738.jpg", "IMG_5739.jpg", "IMG_5740.jpg", "IMG_5741.jpg", "IMG_5742.jpg", "IMG_7114.jpg", "IMG_7115.jpg"];
+  var lightbox=null, lightboxImg=null, lightboxCount=null, lightboxIndex=0, lastFocus=null;
+  function showLightbox(i){
+    lightboxIndex=(i+photoNames.length)%photoNames.length;
+    lightboxImg.src='assets/photos/'+photoNames[lightboxIndex];
+    lightboxImg.alt='社團活動照片 '+photoNames[lightboxIndex];
+    lightboxCount.textContent=(lightboxIndex+1)+' / '+photoNames.length;
+  }
+  function openLightbox(i){
+    if(!lightbox){
+      lightbox=document.createElement('div'); lightbox.className='photo-lightbox'; lightbox.setAttribute('role','dialog'); lightbox.setAttribute('aria-label','照片大圖');
+      lightbox.innerHTML='<img alt=""><button type="button" class="lightbox-btn lightbox-prev" aria-label="上一張照片">‹</button><button type="button" class="lightbox-btn lightbox-next" aria-label="下一張照片">›</button><button type="button" class="lightbox-close" aria-label="關閉大圖">✕</button><span class="lightbox-count mono"></span>';
+      document.body.appendChild(lightbox);
+      lightboxImg=lightbox.querySelector('img'); lightboxCount=lightbox.querySelector('.lightbox-count');
+      lightbox.querySelector('.lightbox-prev').addEventListener('click',function(e){e.stopPropagation();showLightbox(lightboxIndex-1);});
+      lightbox.querySelector('.lightbox-next').addEventListener('click',function(e){e.stopPropagation();showLightbox(lightboxIndex+1);});
+      lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);
+      lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeLightbox();});
+      document.addEventListener('keydown',function(e){
+        if(!lightbox.classList.contains('open'))return;
+        if(e.key==='Escape')closeLightbox();
+        if(e.key==='ArrowLeft')showLightbox(lightboxIndex-1);
+        if(e.key==='ArrowRight')showLightbox(lightboxIndex+1);
+      });
+    }
+    lastFocus=document.activeElement;
+    showLightbox(i);
+    lightbox.classList.add('open');
+    document.body.style.overflow='hidden';
+    lightbox.querySelector('.lightbox-close').focus();
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow='';
+    if(lastFocus)lastFocus.focus();
+  }
   function buildPhotos(){
     if(photosBuilt) return; photosBuilt=true;
     var grid=get('photoGrid'); if(!grid) return;
-    ["IMG_20261204_144137.jpg", "IMG_20261204_144149.jpg", "IMG_20261204_144209.jpg", "IMG_20261204_161429.jpg", "IMG_20261204_161432.jpg", "IMG_20261204_161444.jpg", "IMG_5354.jpg", "IMG_5355.jpg", "IMG_5356.jpg", "IMG_5357.jpg", "IMG_5358.jpg", "IMG_5359.jpg", "IMG_5360.jpg", "IMG_5361.jpg", "IMG_5444.jpg", "IMG_5445.jpg", "IMG_5446.jpg", "IMG_5447.jpg", "IMG_5448.jpg", "IMG_5449.jpg", "IMG_5730.jpg", "IMG_5731.jpg", "IMG_5732.jpg", "IMG_5733.jpg", "IMG_5734.jpg", "IMG_5735.jpg", "IMG_5736.jpg", "IMG_5737.jpg", "IMG_5738.jpg", "IMG_5739.jpg", "IMG_5740.jpg", "IMG_5741.jpg", "IMG_5742.jpg", "IMG_7114.jpg", "IMG_7115.jpg"].forEach(function(name){
+    photoNames.forEach(function(name,i){
       var fig=document.createElement('figure'); fig.className='photo-item';
+      var btn=document.createElement('button'); btn.type='button'; btn.className='photo-zoom'; btn.setAttribute('aria-label','放大照片 '+(i+1));
       var img=document.createElement('img'); img.src='assets/photos/'+name; img.alt='社團活動照片 '+name; img.loading='lazy';
       img.onerror=function(){ fig.remove(); };
-      fig.appendChild(img); grid.appendChild(fig);
+      btn.appendChild(img); fig.appendChild(btn); grid.appendChild(fig);
+      btn.addEventListener('click',function(){ openLightbox(i); });
     });
   }
   function select(index) {
